@@ -175,3 +175,15 @@ Find out more about Drive Sonar:
 ## 📜 License
 
 Drive Sonar is open-source software, released under the Apache 2.0 license.
+
+
+## Support
+
+If Drive Sonar helped you and you are from India (:india:), you can support its development.
+Your voluntary contribution helps cover hosting, testing, and AI costs.
+
+**Note:** Payments work only from India; international payments are not accepted.
+
+Suggested: [₹100](https://razorpay.me/@barun?amount=ZFm4ghdmeB6pF5PK8Ki64w%3D%3D) · [₹250](https://razorpay.me/@barun?amount=tXBKx4kJbOm3V3bG1ud1bQ%3D%3D) · [₹500](https://razorpay.me/@barun?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D) · [₹2000](https://razorpay.me/@barun?amount=HjoMTke9guKygQD1nQQJPw%3D%3D)
+
+Support is voluntary, buys no product or service, and is non-refundable.
