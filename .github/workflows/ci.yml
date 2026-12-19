@@ -2,7 +2,7 @@ name: CI
 
 # Runs on PRs and on pushes to main only. It deliberately does NOT trigger on
 # tags or on `release` events, so it cannot interfere with release.yml
-# (tag v*), chocolatey.yml and winget.yml (release: published).
+# (tag v*), chocolatey.yml, winget.yml, and scoop.yml (release: published).
 on:
   push:
     branches: [main]

@@ -1,0 +1,30 @@
+name: Update Scoop manifest
+
+# Keeps bucket/drive-sonar.json current. The manifest's `checkver` and
+# `autoupdate` rules find the latest GitHub release, update the version and
+# URL, compute the new hash, and commit the result to the default branch.
+on:
+  release:
+    types: [published]
+  schedule:
+    # Safety net in case the release event is missed.
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scoop:
+    name: Update Scoop Manifest
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Update manifest
+        uses: ScoopInstaller/GithubActions@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKIP_UPDATED: '1'

@@ -76,6 +76,13 @@ Pre-built binaries are available on the [Releases](https://github.com/barun-saha
 
 > **Note:** The Windows installer isn't code-signed yet, so you'll likely see a Windows SmartScreen warning ("Windows protected your PC") on first run. This is just because the binary doesn't carry a paid publisher certificate—it's not a sign of malware. Click **More info → Run anyway** to proceed. Signing is on the radar for a future release.
 
+On Windows, you can also install Drive Sonar with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add drive-sonar https://github.com/barun-saha/drive-sonar
+scoop install drive-sonar/drive-sonar
+```
+
 ## 🚀 Getting Started
 
 On Windows, Drive Sonar requires Windows 10 version 1709 (October 2017 Update) or later. macOS and Linux have no additional version requirement.
