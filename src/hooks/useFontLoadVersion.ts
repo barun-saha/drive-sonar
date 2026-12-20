@@ -9,11 +9,24 @@ export function useFontLoadVersion(): number {
   const [version, setVersion] = useState(0);
 
   useEffect(() => {
-    const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+    const fonts = document.fonts;
     if (!fonts) return;
-    const bump = () => setVersion((v) => v + 1);
+
+    let active = true;
+    const bump = () => {
+      if (active) setVersion((v) => v + 1);
+    };
+
+    // Subscribe first, so no later load is missed...
     fonts.addEventListener('loadingdone', bump);
-    return () => fonts.removeEventListener('loadingdone', bump);
+    // ...then re-measure once for anything that finished before the subscription. `ready` resolves at once when no
+    // load is pending, so this also covers a load that completed between the render and this effect.
+    void fonts.ready.then(bump);
+
+    return () => {
+      active = false;
+      fonts.removeEventListener('loadingdone', bump);
+    };
   }, []);
 
   return version;
