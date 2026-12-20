@@ -2,9 +2,12 @@ import { useId, useMemo } from 'react';
 import { Treemap } from '@mantine/charts';
 import { Box, Text, Group, Badge } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
+import { notifications } from '@mantine/notifications';
+import { invoke } from '@tauri-apps/api/core';
 import { useTranslation } from 'react-i18next';
 import type { TreemapNode } from 'recharts';
 
+import i18n from '../i18n';
 import { UiDiskNode } from '../types';
 import { formatBytes } from '../utils/format';
 import { categoryColor, categoryOfItem } from '../utils/fileCategory';
@@ -15,7 +18,6 @@ import { ChartTooltip } from './ChartTooltip';
 
 interface SizeChartProps {
   items: UiDiskNode[];
-  onNavigate?: (nodeId: number) => void;
 }
 
 const LABEL_PADDING_X = 6;
@@ -78,10 +80,23 @@ function TreemapCell({ x = 0, y = 0, width = 0, height = 0, depth = 0, name, col
   );
 }
 
-export function SizeChart({ items, onNavigate }: SizeChartProps) {
+export function SizeChart({ items }: SizeChartProps) {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
   const fontVersion = useFontLoadVersion();
+
+  const handleOpenInExplorer = async (nodeId: unknown) => {
+    if (typeof nodeId !== 'number') return;
+    try {
+      await invoke('open_in_explorer', { nodeId });
+    } catch (error) {
+      notifications.show({
+        title: i18n.t('notify.executionFailed'),
+        message: i18n.t('notify.openLocationFailed', { error: String(error) }),
+        color: 'red',
+      });
+    }
+  };
 
   const sortedItems = useMemo(() => {
     return [...items].sort((a, b) => b.size - a.size);
@@ -127,12 +142,8 @@ export function SizeChart({ items, onNavigate }: SizeChartProps) {
               // Overrides Mantine's default cell so long names are truncated to the block width
               content: <TreemapCell fontVersion={fontVersion} />,
               onClick: (node: TreemapNode) => {
-                const isDir = Boolean(node?.isDir ?? (node as any)?.payload?.isDir);
-                const id = node?.id ?? (node as any)?.payload?.id;
-
-                if (isDir && onNavigate && typeof id === 'number') {
-                  onNavigate(id);
-                }
+                const id = node?.id ?? (node as { payload?: { id?: unknown } })?.payload?.id;
+                void handleOpenInExplorer(id);
               },
             }}
             tooltipProps={{
@@ -154,11 +165,9 @@ export function SizeChart({ items, onNavigate }: SizeChartProps) {
                       <Text size="sm" fw={500} c="dimmed">
                         {t('charts.size', { size: formatBytes(data.realSize) })}
                       </Text>
-                      {data.isDir && onNavigate && (
-                        <Text size="xs" c="brand" mt={4}>
-                          {t('spaceMap.clickToOpen')}
-                        </Text>
-                      )}
+                      <Text size="xs" c="brand" mt={4}>
+                        {t('spaceMap.clickToOpen')}
+                      </Text>
                     </ChartTooltip>
                   );
                 }

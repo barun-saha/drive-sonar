@@ -116,7 +116,7 @@
   },
   "spaceMap": {
     "title": "Speicherverteilung (Top 12)",
-    "clickToOpen": "Block anklicken, um den Ordner zu öffnen",
+    "clickToOpen": "Block anklicken, um im Datei-Explorer zu öffnen",
     "empty": "Keine nicht leeren Elemente für die Karte in diesem Bereich."
   },
   "extensions": {

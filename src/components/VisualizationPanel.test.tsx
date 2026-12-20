@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { MantineProvider } from '@mantine/core';
 import { VisualizationPanel } from './VisualizationPanel';
 import { DirectoryPayload } from '../types';
@@ -21,8 +21,7 @@ describe('VisualizationPanel', () => {
   };
 
   it('renders tabs and allows switching between visualization panels', () => {
-    const onNavigate = vi.fn();
-    renderWithMantine(<VisualizationPanel payload={mockPayload} onNavigate={onNavigate} />);
+    renderWithMantine(<VisualizationPanel payload={mockPayload} />);
 
     expect(screen.getByRole('tab', { name: 'Space Map' })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'File Types' })).toBeInTheDocument();

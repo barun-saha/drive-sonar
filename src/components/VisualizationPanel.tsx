@@ -7,10 +7,9 @@ import { DirectoryPayload } from '../types';
 
 interface VisualizationPanelProps {
   payload: DirectoryPayload | null;
-  onNavigate: (nodeId: number) => void;
 }
 
-export function VisualizationPanel({ payload, onNavigate }: VisualizationPanelProps) {
+export function VisualizationPanel({ payload }: VisualizationPanelProps) {
   const { t } = useTranslation();
   const items = payload?.items ?? [];
   const extensionStats = payload?.extension_stats ?? [];
@@ -37,7 +36,7 @@ export function VisualizationPanel({ payload, onNavigate }: VisualizationPanelPr
         </Tabs.List>
 
         <Tabs.Panel value="treemap" style={{ flex: 1, minHeight: 0, paddingTop: '12px' }}>
-          <SizeChart key={`treemap-${currentId}`} items={items} onNavigate={onNavigate} />
+          <SizeChart key={`treemap-${currentId}`} items={items} />
         </Tabs.Panel>
 
         <Tabs.Panel value="extensions" style={{ flex: 1, minHeight: 0, paddingTop: '12px' }}>
