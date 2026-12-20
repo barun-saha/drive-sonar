@@ -5,6 +5,8 @@
   "toolbar": {
     "pathPlaceholder": "Selecciona un directorio para escanear...",
     "browse": "Examinar carpeta",
+    "browseHint": "Haz clic aquí para elegir una ubicación para escanear",
+    "browseHintDismiss": "Entendido",
     "runScan": "Iniciar escaneo",
     "scanning": "Escaneando...",
     "cancelScan": "Cancelar escaneo",

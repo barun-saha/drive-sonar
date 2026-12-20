@@ -175,3 +175,25 @@ html[lang='hi'] {
     grid-auto-rows: auto;
   }
 }
+
+/* One-time onboarding highlight on the folder browse button */
+.browse-hint-highlight {
+  box-shadow: 0 0 0 2px var(--mantine-primary-color-filled);
+  animation: browse-hint-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes browse-hint-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--mantine-primary-color-filled);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--mantine-primary-color-filled) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-hint-highlight {
+    animation: none;
+  }
+}
