@@ -116,7 +116,7 @@
   },
   "spaceMap": {
     "title": "Top 12 Space Distribution Map",
-    "clickToOpen": "Click block to open in Files Explorer",
+    "clickToOpen": "Click block to open in File Explorer",
     "empty": "No non-empty items to map in this scope."
   },
   "extensions": {
