@@ -1,5 +1,17 @@
 import { ReactNode, useMemo } from 'react';
-import { Group, TextInput, Button, Text, ActionIcon, Stack, SimpleGrid, Paper, Progress, Tooltip, Popover } from '@mantine/core';
+import {
+  Group,
+  TextInput,
+  Button,
+  Text,
+  ActionIcon,
+  Stack,
+  SimpleGrid,
+  Paper,
+  Progress,
+  Tooltip,
+  Popover,
+} from '@mantine/core';
 import { useLocalStorage } from '@mantine/hooks';
 import { Search, FolderOpen, Loader2, CircleX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
