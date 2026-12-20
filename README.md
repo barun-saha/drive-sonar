@@ -85,6 +85,12 @@ scoop install drive-sonar/drive-sonar
 
 Scoop unpacks the installer instead of running it, so it does not install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 and most up-to-date Windows 10 systems already have it.
 
+### Update notifications
+
+Drive Sonar can tell you when a newer release is available. About once a week, a few seconds after launch (never while a scan is running), it asks GitHub's public releases API (`api.github.com`) for the latest release and compares its version with yours. If a newer one exists, a small `vX.Y.Z` marker appears at the right end of the status bar, with a link to the release page. Nothing is downloaded or installed automatically, so update the way you installed it (installer, winget, Chocolatey, Scoop or Snap).
+
+This is the only network request Drive Sonar makes. GitHub sees your IP address, as with any web request; nothing else is sent. You can turn it off in **Menu → About** by clearing **Check for updates automatically**, or run a check at any time with **Check now**.
+
 ## 🚀 Getting Started
 
 On Windows, Drive Sonar requires Windows 10 version 1709 (October 2017 Update) or later. macOS and Linux have no additional version requirement.

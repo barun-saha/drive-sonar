@@ -67,6 +67,23 @@
     "showLicense": "লাইসেন্স দেখান",
     "hideLicense": "লাইসেন্স লুকান"
   },
+  "update": {
+    "indicator": "আপডেট উপলব্ধ: v{{version}}",
+    "available": "{{version}} সংস্করণটি উপলব্ধ (আপনার কাছে {{current}} আছে)।",
+    "packageHint": "আপনি যদি প্যাকেজ ম্যানেজার (winget, Chocolatey, Scoop বা Snap) দিয়ে Drive Sonar ইনস্টল করে থাকেন, তবে সেখান থেকেই আপডেট করুন।",
+    "viewRelease": "রিলিজ দেখুন",
+    "skip": "এই সংস্করণটি এড়িয়ে যান",
+    "autoCheck": "স্বয়ংক্রিয়ভাবে আপডেট খুঁজুন",
+    "privacyNote": "সংস্করণ তুলনা করতে শুধুমাত্র GitHub-এর (api.github.com) সঙ্গে যোগাযোগ করে। GitHub আপনার আইপি ঠিকানা দেখতে পায়।",
+    "checkNow": "এখনই পরীক্ষা করুন",
+    "lastChecked": "সর্বশেষ পরীক্ষা: {{date}}",
+    "upToDateTitle": "আপনি হালনাগাদ আছেন",
+    "upToDateMessage": "Drive Sonar v{{version}}-ই সর্বশেষ সংস্করণ।",
+    "availableTitle": "আপডেট উপলব্ধ",
+    "availableMessage": "{{version}} সংস্করণটি উপলব্ধ।",
+    "failedTitle": "আপডেট পরীক্ষা করা যায়নি",
+    "failedMessage": "আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+  },
   "notify": {
     "scanWarning": "স্ক্যান সতর্কবার্তা",
     "error": "ত্রুটি",

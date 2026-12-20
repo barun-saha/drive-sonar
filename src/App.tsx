@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { ActionIcon, Anchor, Button, Code, Collapse, Group, Stack, Text, Menu, Modal } from '@mantine/core';
+import { ActionIcon, Anchor, Button, Checkbox, Code, Collapse, Group, Stack, Text, Menu, Modal } from '@mantine/core';
 import { useMantineColorScheme, useComputedColorScheme } from '@mantine/core';
 import { useDisclosure, useLocalStorage } from '@mantine/hooks';
 import { Notifications, notifications } from '@mantine/notifications';
@@ -13,9 +13,10 @@ import { listen } from '@tauri-apps/api/event';
 import { Toolbar } from './components/Toolbar';
 import { Workspace } from './components/Workspace';
 import { StatusBar } from './components/StatusBar';
+import { useUpdateCheck } from './hooks/useUpdateCheck';
 import { saveReportToTextFile } from './utils/exportReport';
 import { formatBytes } from './utils/format';
-import i18n, { applyLanguage } from './i18n';
+import i18n, { applyLanguage, formatDate } from './i18n';
 import { LANGUAGES, LANGUAGE_STORAGE_KEY, parseLanguageSetting, type LanguageSetting } from './i18n/languages';
 import thirdPartyNotices from '../THIRD_PARTY_NOTICES.md?raw';
 
@@ -174,6 +175,37 @@ export default function App() {
     }
     fetchAppVersion();
   }, []);
+
+  const { autoCheck, lastChecked, update, setAutoCheck, checkNow, skipVersion } = useUpdateCheck({
+    installedVersion: appVersion,
+    isScanning,
+  });
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+
+  async function handleCheckUpdate() {
+    setCheckingUpdate(true);
+    const result = await checkNow();
+    setCheckingUpdate(false);
+    if (result.status === 'failed') {
+      notifications.show({
+        title: t('update.failedTitle'),
+        message: t('update.failedMessage'),
+        color: 'red',
+      });
+    } else if (result.status === 'available') {
+      notifications.show({
+        title: t('update.availableTitle'),
+        message: t('update.availableMessage', { version: result.version }),
+        color: 'blue',
+      });
+    } else {
+      notifications.show({
+        title: t('update.upToDateTitle'),
+        message: t('update.upToDateMessage', { version: appVersion }),
+        color: 'green',
+      });
+    }
+  }
 
   async function handleBrowse() {
     try {
@@ -446,6 +478,26 @@ export default function App() {
                 </Group>
               )}
 
+              <Checkbox
+                mt="xs"
+                label={t('update.autoCheck')}
+                checked={autoCheck}
+                onChange={(event) => setAutoCheck(event.currentTarget.checked)}
+              />
+              <Text size="xs" c="dimmed">
+                {t('update.privacyNote')}
+              </Text>
+              <Group gap="xs">
+                <Button variant="light" size="compact-sm" loading={checkingUpdate} onClick={handleCheckUpdate}>
+                  {t('update.checkNow')}
+                </Button>
+                {lastChecked !== null && (
+                  <Text size="xs" c="dimmed">
+                    {t('update.lastChecked', { date: formatDate(lastChecked) })}
+                  </Text>
+                )}
+              </Group>
+
               <Text size="sm" c="dimmed" mt="xs">
                 {t('about.fonts')}{' '}
                 <Anchor
@@ -568,6 +620,7 @@ export default function App() {
         scanPath={scanPath}
         rootScanBytes={rootStats?.totalBytes ?? 0}
         warningCount={warningCount}
+        update={update && { ...update, currentVersion: appVersion, onSkip: skipVersion }}
       />
     </div>
   );

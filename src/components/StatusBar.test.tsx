@@ -148,4 +148,40 @@ describe('StatusBar', () => {
       expect(screen.getByText(expected)).toBeInTheDocument();
     });
   });
+  describe('update notice', () => {
+    const update = {
+      version: '0.11.0',
+      url: 'https://github.com/barun-saha/drive-sonar/releases/tag/v0.11.0',
+      currentVersion: '0.10.0',
+      onSkip: () => {},
+    };
+
+    it('shows the newer version at the right end when idle', () => {
+      renderWithMantine(<StatusBar {...defaultProps} update={update} />);
+
+      expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toHaveTextContent('v0.11.0');
+    });
+
+    it('is shown next to scan results and warnings', () => {
+      renderWithMantine(
+        <StatusBar {...defaultProps} scanTime={1500} totalItems={5} warningCount={2} update={update} />,
+      );
+
+      expect(screen.getByText(/items scanned in/)).toBeInTheDocument();
+      expect(screen.getByText('2 warnings')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toBeInTheDocument();
+    });
+
+    it('waits while a scan is running', () => {
+      renderWithMantine(<StatusBar {...defaultProps} isScanning={true} scanProgress={liveProgress} update={update} />);
+
+      expect(screen.queryByRole('button', { name: /Update available/ })).not.toBeInTheDocument();
+    });
+
+    it('is absent when there is no newer release', () => {
+      renderWithMantine(<StatusBar {...defaultProps} update={null} />);
+
+      expect(screen.queryByRole('button', { name: /Update available/ })).not.toBeInTheDocument();
+    });
+  });
 });

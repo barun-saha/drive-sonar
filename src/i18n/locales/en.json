@@ -67,6 +67,23 @@
     "showLicense": "Show license text",
     "hideLicense": "Hide license text"
   },
+  "update": {
+    "indicator": "Update available: v{{version}}",
+    "available": "Version {{version}} is available (you have {{current}}).",
+    "packageHint": "If you installed Drive Sonar with a package manager (winget, Chocolatey, Scoop or Snap), update it there.",
+    "viewRelease": "View release",
+    "skip": "Skip this version",
+    "autoCheck": "Check for updates automatically",
+    "privacyNote": "Only contacts GitHub (api.github.com) to compare versions. GitHub sees your IP address.",
+    "checkNow": "Check now",
+    "lastChecked": "Last checked: {{date}}",
+    "upToDateTitle": "You're up to date",
+    "upToDateMessage": "Drive Sonar v{{version}} is the latest version.",
+    "availableTitle": "Update available",
+    "availableMessage": "Version {{version}} is available.",
+    "failedTitle": "Couldn't check for updates",
+    "failedMessage": "Check your internet connection and try again."
+  },
   "notify": {
     "scanWarning": "Scan Warning",
     "error": "Error",

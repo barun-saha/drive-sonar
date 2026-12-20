@@ -67,6 +67,23 @@
     "showLicense": "Lizenztext anzeigen",
     "hideLicense": "Lizenztext ausblenden"
   },
+  "update": {
+    "indicator": "Update verfügbar: v{{version}}",
+    "available": "Version {{version}} ist verfügbar (du hast {{current}}).",
+    "packageHint": "Wenn du Drive Sonar über einen Paketmanager (winget, Chocolatey, Scoop oder Snap) installiert hast, aktualisiere es dort.",
+    "viewRelease": "Release ansehen",
+    "skip": "Diese Version überspringen",
+    "autoCheck": "Automatisch nach Updates suchen",
+    "privacyNote": "Kontaktiert nur GitHub (api.github.com), um Versionen zu vergleichen. GitHub sieht deine IP-Adresse.",
+    "checkNow": "Jetzt prüfen",
+    "lastChecked": "Zuletzt geprüft: {{date}}",
+    "upToDateTitle": "Du bist auf dem neuesten Stand",
+    "upToDateMessage": "Drive Sonar v{{version}} ist die neueste Version.",
+    "availableTitle": "Update verfügbar",
+    "availableMessage": "Version {{version}} ist verfügbar.",
+    "failedTitle": "Updates konnten nicht geprüft werden",
+    "failedMessage": "Prüfe deine Internetverbindung und versuche es erneut."
+  },
   "notify": {
     "scanWarning": "Scan-Warnung",
     "error": "Fehler",
