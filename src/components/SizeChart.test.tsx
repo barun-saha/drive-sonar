@@ -164,6 +164,8 @@ describe('SizeChart treemap cell', () => {
     expect(rects[1]).toHaveAttribute('stroke-width', '1');
     expect(label).toHaveTextContent('Video.mp4');
     expect(label).toHaveAttribute('x', '110');
+    // Measured without tabular figures, so it must not render with them
+    expect(label).toHaveStyle({ fontVariantNumeric: 'normal' });
     expect(label).toHaveAttribute('y', '60');
   });
 

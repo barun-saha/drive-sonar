@@ -68,7 +68,8 @@ function TreemapCell({ x = 0, y = 0, width = 0, height = 0, depth = 0, name, col
           fontSize={LABEL_FONT_SIZE}
           fontFamily="var(--mantine-font-family)"
           clipPath={`url(#${clipId})`}
-          style={{ pointerEvents: 'none' }}
+          // Labels are measured without tabular figures, so render them the same way (the body sets tabular-nums)
+          style={{ pointerEvents: 'none', fontVariantNumeric: 'normal' }}
         >
           {label}
         </text>
