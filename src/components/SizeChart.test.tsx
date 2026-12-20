@@ -1,11 +1,23 @@
 import { cloneElement, type ReactElement } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { MantineProvider } from '@mantine/core';
+import { invoke } from '@tauri-apps/api/core';
+import { notifications } from '@mantine/notifications';
 import { SizeChart } from './SizeChart';
 import { UiDiskNode } from '../types';
 
 let capturedTreemapProps: any = null;
+
+vi.mock('@tauri-apps/api/core', () => ({
+  invoke: vi.fn(),
+}));
+
+vi.mock('@mantine/notifications', () => ({
+  notifications: {
+    show: vi.fn(),
+  },
+}));
 
 vi.mock('@mantine/charts', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@mantine/charts')>();
@@ -23,6 +35,10 @@ function renderWithMantine(ui: React.ReactNode) {
 }
 
 describe('SizeChart', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it('renders fallback message when items list is empty', () => {
     renderWithMantine(<SizeChart items={[]} />);
     expect(screen.getByText(/Top 12 Space Distribution Map/i)).toBeInTheDocument();
@@ -57,7 +73,9 @@ describe('SizeChart', () => {
     expect(after).toEqual(before);
   });
 
-  it('renders treemap and triggers node click and tooltip content callbacks', () => {
+  it('renders treemap and triggers node click and tooltip content callbacks', async () => {
+    vi.mocked(invoke).mockResolvedValue(undefined);
+
     const items: UiDiskNode[] = [
       { id: 1, name: 'Video.mp4', is_dir: false, size: 50000000, modified_secs: 100, percentage_of_parent: 50 },
       { id: 2, name: 'Photos', is_dir: true, size: 50000000, modified_secs: 200, percentage_of_parent: 50 },
@@ -65,8 +83,7 @@ describe('SizeChart', () => {
       { id: 4, name: 'Zero', is_dir: false, size: 0, modified_secs: 200, percentage_of_parent: 0 },
     ];
 
-    const onNavigate = vi.fn();
-    renderWithMantine(<SizeChart items={items} onNavigate={onNavigate} />);
+    renderWithMantine(<SizeChart items={items} />);
 
     expect(screen.getByText(/Top 12 Space Distribution Map/i)).toBeInTheDocument();
     expect(screen.getByTestId('mock-treemap')).toBeInTheDocument();
@@ -83,34 +100,63 @@ describe('SizeChart', () => {
     expect(legend).toHaveTextContent('Other');
     expect(legend).not.toHaveTextContent('Archives');
 
-    // Test treemap onClick prop callback
+    // Test treemap onClick prop callback opens both folders and files in explorer
     const onClick = capturedTreemapProps?.treemapProps?.onClick;
-    if (onClick) {
-      onClick({ isDir: true, id: 2 });
-      expect(onNavigate).toHaveBeenCalledWith(2);
+    expect(onClick).toBeTypeOf('function');
+    onClick({ isDir: true, id: 2 });
+    expect(invoke).toHaveBeenCalledWith('open_in_explorer', { nodeId: 2 });
 
-      onClick({ payload: { isDir: true, id: 5 } });
-      expect(onNavigate).toHaveBeenCalledWith(5);
+    onClick({ payload: { isDir: true, id: 5 } });
+    expect(invoke).toHaveBeenCalledWith('open_in_explorer', { nodeId: 5 });
 
-      onClick({ isDir: false, id: 1 });
-      onClick(null);
-    }
+    onClick({ isDir: false, id: 1 });
+    expect(invoke).toHaveBeenCalledWith('open_in_explorer', { nodeId: 1 });
 
-    // Test tooltip content callback
+    onClick(null);
+    expect(invoke).toHaveBeenCalledTimes(3);
+
+    // Test tooltip content callback for both folder and file
     const content = capturedTreemapProps?.tooltipProps?.content;
-    if (content) {
-      const activeTooltip = content({
-        active: true,
-        payload: [{ payload: { name: 'Photos', isDir: true, realSize: 50000000 } }],
-      });
-      renderWithMantine(activeTooltip);
-      expect(screen.getByText('Photos')).toBeInTheDocument();
-      expect(screen.getByText('Folder')).toBeInTheDocument();
-      expect(screen.getByText('Click block to open folder')).toBeInTheDocument();
+    expect(content).toBeTypeOf('function');
+    const folderTooltip = content({
+      active: true,
+      payload: [{ payload: { name: 'Photos', isDir: true, realSize: 50000000 } }],
+    });
+    renderWithMantine(folderTooltip);
+    expect(screen.getByText('Photos')).toBeInTheDocument();
+    expect(screen.getByText('Folder')).toBeInTheDocument();
+    expect(screen.getByText('Click block to open in File Explorer')).toBeInTheDocument();
 
-      const nullTooltip = content({ active: false, payload: [] });
-      expect(nullTooltip).toBeNull();
-    }
+    const fileTooltip = content({
+      active: true,
+      payload: [{ payload: { name: 'Video.mp4', isDir: false, realSize: 50000000 } }],
+    });
+    renderWithMantine(fileTooltip);
+    expect(screen.getByText('Video.mp4')).toBeInTheDocument();
+    expect(screen.getAllByText('Click block to open in File Explorer')).toHaveLength(2);
+
+    const nullTooltip = content({ active: false, payload: [] });
+    expect(nullTooltip).toBeNull();
+  });
+
+  it('shows error notification when open_in_explorer fails on block click', async () => {
+    vi.mocked(invoke).mockRejectedValue(new Error('Failed to open'));
+
+    const items: UiDiskNode[] = [
+      { id: 7, name: 'Photos', is_dir: true, size: 50000000, modified_secs: 200, percentage_of_parent: 100 },
+    ];
+
+    renderWithMantine(<SizeChart items={items} />);
+    capturedTreemapProps.treemapProps.onClick({ id: 7 });
+
+    await waitFor(() => {
+      expect(notifications.show).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'Execution Failed',
+          color: 'red',
+        }),
+      );
+    });
   });
 });
 

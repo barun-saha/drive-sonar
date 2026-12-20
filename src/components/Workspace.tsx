@@ -14,7 +14,7 @@ export function Workspace({ payload, onNavigate, onRefresh, onItemTrashed }: Wor
   return (
     <div className="workspace">
       <ItemList payload={payload} onNavigate={onNavigate} onRefresh={onRefresh} onItemTrashed={onItemTrashed} />
-      <VisualizationPanel payload={payload} onNavigate={onNavigate} />
+      <VisualizationPanel payload={payload} />
     </div>
   );
 }
