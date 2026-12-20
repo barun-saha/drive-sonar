@@ -15,15 +15,16 @@ on:
     - cron: '20 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  actions: write
+# Least privilege by default. Each job declares only the scopes it needs.
+permissions: {}
 
 jobs:
   dispatch:
     name: Dispatch Update
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
 
     steps:
       - name: Dispatch this workflow on the default branch
@@ -36,6 +37,8 @@ jobs:
     name: Update Scoop Manifest
     if: github.event_name != 'release'
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
