@@ -83,6 +83,8 @@ scoop bucket add drive-sonar https://github.com/barun-saha/drive-sonar
 scoop install drive-sonar/drive-sonar
 ```
 
+Scoop unpacks the installer instead of running it, so it does not install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 and most up-to-date Windows 10 systems already have it.
+
 ## 🚀 Getting Started
 
 On Windows, Drive Sonar requires Windows 10 version 1709 (October 2017 Update) or later. macOS and Linux have no additional version requirement.

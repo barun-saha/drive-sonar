@@ -17,11 +17,12 @@
             "Drive Sonar"
         ]
     ],
+    "notes": "Drive Sonar needs the Microsoft Edge WebView2 Runtime. It is preinstalled on Windows 11 and on most up-to-date Windows 10 systems. If the app does not start, install it from https://developer.microsoft.com/microsoft-edge/webview2/",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/barun-saha/drive-sonar/releases/download/v${version}/Drive.Sonar_${version}_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/barun-saha/drive-sonar/releases/download/v$version/Drive.Sonar_$version_x64-setup.exe#/dl.7z"
             }
         }
     }

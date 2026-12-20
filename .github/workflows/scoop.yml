@@ -3,6 +3,10 @@ name: Update Scoop manifest
 # Keeps bucket/drive-sonar.json current. The manifest's `checkver` and
 # `autoupdate` rules find the latest GitHub release, update the version and
 # URL, compute the new hash, and commit the result to the default branch.
+#
+# ScoopInstaller/GithubActions does not handle `release` events, only
+# `schedule`, `workflow_dispatch`, and `repository_dispatch`. So a release
+# only dispatches this workflow, and the dispatched run does the update.
 on:
   release:
     types: [published]
@@ -13,10 +17,24 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
+  dispatch:
+    name: Dispatch Update
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Dispatch this workflow on the default branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run scoop.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH"
+
   scoop:
     name: Update Scoop Manifest
+    if: github.event_name != 'release'
     runs-on: windows-latest
 
     steps:
