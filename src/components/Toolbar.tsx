@@ -126,10 +126,11 @@ export function Toolbar({
               rightSection={
                 <Popover
                   opened={showBrowseHint}
-                  onClose={dismissBrowseHint}
+                  onDismiss={dismissBrowseHint}
                   position="bottom-end"
                   withArrow
                   shadow="md"
+                  zIndex={150}
                   closeOnClickOutside={false}
                 >
                   <Popover.Target>

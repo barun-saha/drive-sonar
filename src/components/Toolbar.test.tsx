@@ -289,4 +289,17 @@ describe('Toolbar', () => {
     expect(screen.queryByText('Click here to pick a location to scan')).not.toBeInTheDocument();
     expect(screen.getByTitle('Browse folder')).not.toHaveClass('browse-hint-highlight');
   });
+
+  it('dismisses the browse hint on Escape', async () => {
+    renderWithMantine(<Toolbar {...defaultProps} />);
+
+    const gotItBtn = screen.getByRole('button', { name: 'Got it' });
+    gotItBtn.focus();
+    fireEvent.keyDown(gotItBtn, { key: 'Escape', code: 'Escape' });
+
+    await waitFor(() => {
+      expect(screen.queryByText('Click here to pick a location to scan')).not.toBeInTheDocument();
+    });
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
+  });
 });
