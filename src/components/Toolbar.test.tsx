@@ -1,7 +1,7 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MantineProvider } from '@mantine/core';
-import { Toolbar } from './Toolbar';
+import { Toolbar, BROWSE_HINT_STORAGE_KEY } from './Toolbar';
 import { theme } from '../theme';
 
 function renderWithMantine(ui: React.ReactNode) {
@@ -9,6 +9,10 @@ function renderWithMantine(ui: React.ReactNode) {
 }
 
 describe('Toolbar', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
   const defaultProps = {
     targetPath: '/home/user',
     setTargetPath: vi.fn(),
@@ -241,5 +245,61 @@ describe('Toolbar', () => {
 
     const scanBtn = screen.getByRole('button', { name: 'Run Scan' });
     expect(scanBtn.style.getPropertyValue('--button-bg')).toBe('var(--mantine-color-brand-6)');
+  });
+
+  it('shows the one-time browse hint on first open and persists dismissal on Got it', async () => {
+    renderWithMantine(<Toolbar {...defaultProps} />);
+
+    expect(screen.getByText('Click here to pick a location to scan')).toBeInTheDocument();
+    expect(screen.getByTitle('Browse folder')).toHaveClass('browse-hint-highlight');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Click here to pick a location to scan')).not.toBeInTheDocument();
+    });
+    expect(screen.getByTitle('Browse folder')).not.toHaveClass('browse-hint-highlight');
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
+  });
+
+  it('dismisses the browse hint when clicking browse, typing a path, or starting a scan', () => {
+    const { unmount } = renderWithMantine(<Toolbar {...defaultProps} />);
+    fireEvent.click(screen.getByTitle('Browse folder'));
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
+    unmount();
+
+    localStorage.clear();
+    const { unmount: unmount2 } = renderWithMantine(<Toolbar {...defaultProps} />);
+    fireEvent.change(screen.getByPlaceholderText('Select a target directory to scan...'), {
+      target: { value: '/tmp' },
+    });
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
+    unmount2();
+
+    localStorage.clear();
+    renderWithMantine(<Toolbar {...defaultProps} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Run Scan' }));
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
+  });
+
+  it('does not show the browse hint when already dismissed in localStorage', () => {
+    localStorage.setItem(BROWSE_HINT_STORAGE_KEY, 'true');
+    renderWithMantine(<Toolbar {...defaultProps} />);
+
+    expect(screen.queryByText('Click here to pick a location to scan')).not.toBeInTheDocument();
+    expect(screen.getByTitle('Browse folder')).not.toHaveClass('browse-hint-highlight');
+  });
+
+  it('dismisses the browse hint on Escape', async () => {
+    renderWithMantine(<Toolbar {...defaultProps} />);
+
+    const gotItBtn = screen.getByRole('button', { name: 'Got it' });
+    gotItBtn.focus();
+    fireEvent.keyDown(gotItBtn, { key: 'Escape', code: 'Escape' });
+
+    await waitFor(() => {
+      expect(screen.queryByText('Click here to pick a location to scan')).not.toBeInTheDocument();
+    });
+    expect(localStorage.getItem(BROWSE_HINT_STORAGE_KEY)).toBe('true');
   });
 });

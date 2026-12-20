@@ -1,5 +1,18 @@
 import { ReactNode, useMemo } from 'react';
-import { Group, TextInput, Button, Text, ActionIcon, Stack, SimpleGrid, Paper, Progress, Tooltip } from '@mantine/core';
+import {
+  Group,
+  TextInput,
+  Button,
+  Text,
+  ActionIcon,
+  Stack,
+  SimpleGrid,
+  Paper,
+  Progress,
+  Tooltip,
+  Popover,
+} from '@mantine/core';
+import { useLocalStorage } from '@mantine/hooks';
 import { Search, FolderOpen, Loader2, CircleX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -29,6 +42,7 @@ interface ToolbarProps {
 }
 
 const cardStyle = { background: 'var(--bg-main)', borderColor: 'var(--border-color)' };
+export const BROWSE_HINT_STORAGE_KEY = 'drive-sonar-browse-hint-seen';
 
 export function Toolbar({
   targetPath,
@@ -50,6 +64,16 @@ export function Toolbar({
   children,
 }: ToolbarProps) {
   const { t } = useTranslation();
+  const [browseHintSeen, setBrowseHintSeen] = useLocalStorage<boolean>({
+    key: BROWSE_HINT_STORAGE_KEY,
+    defaultValue: false,
+    getInitialValueInEffect: false,
+  });
+
+  const showBrowseHint = !browseHintSeen && !isScanning;
+  const dismissBrowseHint = () => {
+    if (!browseHintSeen) setBrowseHintSeen(true);
+  };
 
   const driveLabel = useMemo(() => {
     if (!scanPath) return t('toolbar.disk');
@@ -86,7 +110,10 @@ export function Toolbar({
             <TextInput
               placeholder={t('toolbar.pathPlaceholder')}
               value={targetPath}
-              onChange={(e) => setTargetPath(e.target.value)}
+              onChange={(e) => {
+                dismissBrowseHint();
+                setTargetPath(e.target.value);
+              }}
               style={{ flex: 1 }}
               styles={{
                 input: {
@@ -97,20 +124,47 @@ export function Toolbar({
                 },
               }}
               rightSection={
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  onClick={onBrowse}
-                  disabled={isScanning}
-                  title={t('toolbar.browse')}
+                <Popover
+                  opened={showBrowseHint}
+                  onDismiss={dismissBrowseHint}
+                  position="bottom-end"
+                  withArrow
+                  shadow="md"
+                  zIndex={150}
+                  closeOnClickOutside={false}
                 >
-                  <FolderOpen />
-                </ActionIcon>
+                  <Popover.Target>
+                    <ActionIcon
+                      variant={showBrowseHint ? 'light' : 'subtle'}
+                      color={showBrowseHint ? 'brand' : 'gray'}
+                      className={showBrowseHint ? 'browse-hint-highlight' : undefined}
+                      onClick={() => {
+                        dismissBrowseHint();
+                        onBrowse();
+                      }}
+                      disabled={isScanning}
+                      title={t('toolbar.browse')}
+                    >
+                      <FolderOpen />
+                    </ActionIcon>
+                  </Popover.Target>
+                  <Popover.Dropdown>
+                    <Group gap="xs" align="center" wrap="nowrap">
+                      <Text size="xs">{t('toolbar.browseHint')}</Text>
+                      <Button size="compact-xs" variant="light" onClick={dismissBrowseHint}>
+                        {t('toolbar.browseHintDismiss')}
+                      </Button>
+                    </Group>
+                  </Popover.Dropdown>
+                </Popover>
               }
             />
             <Button
               color="brand.6"
-              onClick={() => onScan()}
+              onClick={() => {
+                dismissBrowseHint();
+                onScan();
+              }}
               disabled={isScanning || !targetPath.trim()}
               leftSection={isScanning ? <Loader2 className="spin" /> : <Search />}
             >

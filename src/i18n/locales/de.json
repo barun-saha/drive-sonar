@@ -5,6 +5,8 @@
   "toolbar": {
     "pathPlaceholder": "Verzeichnis zum Scannen auswählen...",
     "browse": "Ordner durchsuchen",
+    "browseHint": "Hier klicken, um einen Speicherort zum Scannen auszuwählen",
+    "browseHintDismiss": "Verstanden",
     "runScan": "Scan starten",
     "scanning": "Scan läuft...",
     "cancelScan": "Scan abbrechen",
