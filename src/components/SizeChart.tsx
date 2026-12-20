@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { Treemap } from '@mantine/charts';
 import { Box, Text, Group, Badge } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
@@ -8,6 +8,8 @@ import type { TreemapNode } from 'recharts';
 import { UiDiskNode } from '../types';
 import { formatBytes } from '../utils/format';
 import { categoryColor, categoryOfItem } from '../utils/fileCategory';
+import { LABEL_FONT_SIZE, truncateToWidth } from '../utils/textFit';
+import { useFontLoadVersion } from '../hooks/useFontLoadVersion';
 import { CategoryLegend } from './CategoryLegend';
 import { ChartTooltip } from './ChartTooltip';
 
@@ -16,9 +18,69 @@ interface SizeChartProps {
   onNavigate?: (nodeId: number) => void;
 }
 
+const LABEL_PADDING_X = 6;
+
+/**
+ * Treemap cell that keeps its label inside the block. The full name is shown by the tooltip on hover.
+ * Mirrors Mantine's default cell (transparent root at depth 0, label only on blocks larger than 30x20).
+ */
+interface TreemapCellProps {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  depth?: number;
+  name?: string;
+  color?: string;
+  index?: number;
+  // Only changes when web fonts finish loading, forcing the label to be re-measured
+  fontVersion?: number;
+}
+
+function TreemapCell({ x = 0, y = 0, width = 0, height = 0, depth = 0, name, color, index = 0 }: TreemapCellProps) {
+  const clipId = useId();
+  const isLeaf = depth >= 1;
+  const fill = color || `var(--mantine-color-blue-${(index % 9) + 1})`;
+  const showLabel = isLeaf && width > 30 && height > 20;
+  const label = showLabel ? truncateToWidth(String(name ?? ''), width - LABEL_PADDING_X * 2) : '';
+
+  return (
+    <g>
+      <clipPath id={clipId}>
+        <rect x={x} y={y} width={width} height={height} />
+      </clipPath>
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        fill={isLeaf ? fill : 'transparent'}
+        stroke="var(--chart-stroke-color, var(--mantine-color-body))"
+        strokeWidth={isLeaf ? 1 : 0}
+      />
+      {label && (
+        <text
+          x={x + width / 2}
+          y={y + height / 2}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="var(--mantine-color-white)"
+          fontSize={LABEL_FONT_SIZE}
+          fontFamily="var(--mantine-font-family)"
+          clipPath={`url(#${clipId})`}
+          style={{ pointerEvents: 'none' }}
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
 export function SizeChart({ items, onNavigate }: SizeChartProps) {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const fontVersion = useFontLoadVersion();
 
   const sortedItems = useMemo(() => {
     return [...items].sort((a, b) => b.size - a.size);
@@ -61,6 +123,8 @@ export function SizeChart({ items, onNavigate }: SizeChartProps) {
               isAnimationActive: !reduceMotion,
               animationDuration: 1000,
               animationEasing: 'ease-out',
+              // Overrides Mantine's default cell so long names are truncated to the block width
+              content: <TreemapCell fontVersion={fontVersion} />,
               onClick: (node: TreemapNode) => {
                 const isDir = Boolean(node?.isDir ?? (node as any)?.payload?.isDir);
                 const id = node?.id ?? (node as any)?.payload?.id;
