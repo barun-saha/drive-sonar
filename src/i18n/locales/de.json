@@ -75,14 +75,7 @@
     "skip": "Diese Version überspringen",
     "autoCheck": "Automatisch nach Updates suchen",
     "privacyNote": "Kontaktiert nur GitHub (api.github.com), um Versionen zu vergleichen. GitHub sieht deine IP-Adresse.",
-    "checkNow": "Jetzt prüfen",
-    "lastChecked": "Zuletzt geprüft: {{date}}",
-    "upToDateTitle": "Du bist auf dem neuesten Stand",
-    "upToDateMessage": "Drive Sonar v{{version}} ist die neueste Version.",
-    "availableTitle": "Update verfügbar",
-    "availableMessage": "Version {{version}} ist verfügbar.",
-    "failedTitle": "Updates konnten nicht geprüft werden",
-    "failedMessage": "Prüfe deine Internetverbindung und versuche es erneut."
+    "lastChecked": "Zuletzt geprüft: {{date}}"
   },
   "notify": {
     "scanWarning": "Scan-Warnung",

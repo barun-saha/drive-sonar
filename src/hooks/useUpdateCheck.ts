@@ -15,8 +15,6 @@ import {
 /** Waits a moment after launch, so the check never competes with startup work. */
 export const AUTO_CHECK_DELAY_MS = 5000;
 
-export type CheckResult = { status: 'failed' } | { status: 'upToDate' | 'available'; version: string };
-
 interface UseUpdateCheckOptions {
   /** Empty until the app version has been read */
   installedVersion: string;
@@ -36,27 +34,14 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
   });
   const attemptedRef = useRef(false);
 
-  const check = useCallback(
-    async (manual: boolean): Promise<CheckResult> => {
-      try {
-        const release = await fetchLatestRelease();
-        setState((prev) => ({
-          ...prev,
-          lastChecked: Date.now(),
-          latest: release,
-          // Asking explicitly brings back a version that was skipped earlier
-          skippedVersion: manual ? null : prev.skippedVersion,
-        }));
-        return {
-          status: isNewer(release.version, installedVersion) ? 'available' : 'upToDate',
-          version: release.version,
-        };
-      } catch {
-        return { status: 'failed' };
-      }
-    },
-    [installedVersion, setState],
-  );
+  const check = useCallback(async () => {
+    try {
+      const release = await fetchLatestRelease();
+      setState((prev) => ({ ...prev, lastChecked: Date.now(), latest: release }));
+    } catch {
+      // Silent on purpose: offline, rate-limited or timed out. The next launch tries again.
+    }
+  }, [setState]);
 
   const { autoCheck, lastChecked } = state;
   useEffect(() => {
@@ -70,7 +55,7 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
     // Cleared if a scan starts in the meantime, and set again once it ends
     const timer = setTimeout(() => {
       attemptedRef.current = true;
-      void check(false);
+      void check();
     }, AUTO_CHECK_DELAY_MS);
     return () => clearTimeout(timer);
   }, [installedVersion, autoCheck, lastChecked, isScanning, check, setState]);
@@ -86,5 +71,5 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
   const skipVersion = () =>
     setState((prev) => (prev.latest === null ? prev : { ...prev, skippedVersion: prev.latest.version }));
 
-  return { autoCheck, lastChecked, update, setAutoCheck, checkNow: () => check(true), skipVersion };
+  return { autoCheck, lastChecked, update, setAutoCheck, skipVersion };
 }

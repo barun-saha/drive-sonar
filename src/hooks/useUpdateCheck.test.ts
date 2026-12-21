@@ -205,68 +205,12 @@ describe('useUpdateCheck', () => {
     it('keeps what is known when switched on', () => {
       store({ autoCheck: false, lastChecked: NOW - DAY, latest: RELEASE_011 });
       const { result } = setup();
-      expect(result.current.update).toEqual(RELEASE_011); // a manual check can leave one behind
+      expect(result.current.update).toEqual(RELEASE_011); // hand-edited storage can hold one
 
       act(() => result.current.setAutoCheck(true));
 
       expect(result.current.autoCheck).toBe(true);
       expect(result.current.update).toEqual(RELEASE_011);
-    });
-  });
-
-  describe('checkNow', () => {
-    it('reports a newer release and records it', async () => {
-      store({ lastChecked: NOW - DAY });
-      const { result } = setup();
-
-      let outcome;
-      await act(async () => {
-        outcome = await result.current.checkNow();
-      });
-
-      expect(outcome).toEqual({ status: 'available', version: '0.11.0' });
-      expect(result.current.update).toEqual(RELEASE_011);
-      expect(result.current.lastChecked).toBe(NOW);
-    });
-
-    it('reports that the installed version is the latest', async () => {
-      store({ lastChecked: NOW - DAY });
-      const { result } = setup({ installedVersion: '0.11.0', isScanning: false });
-
-      let outcome;
-      await act(async () => {
-        outcome = await result.current.checkNow();
-      });
-
-      expect(outcome).toEqual({ status: 'upToDate', version: '0.11.0' });
-      expect(result.current.update).toBeNull();
-    });
-
-    it('reports a failure and leaves the stored state alone', async () => {
-      vi.mocked(fetchLatestRelease).mockRejectedValue(new Error('offline'));
-      store({ lastChecked: NOW - DAY });
-      const { result } = setup();
-
-      let outcome;
-      await act(async () => {
-        outcome = await result.current.checkNow();
-      });
-
-      expect(outcome).toEqual({ status: 'failed' });
-      expect(result.current.lastChecked).toBe(NOW - DAY);
-    });
-
-    it('works with automatic checks off, and brings back a skipped version', async () => {
-      store({ autoCheck: false, lastChecked: NOW - DAY, latest: RELEASE_011, skippedVersion: '0.11.0' });
-      const { result } = setup();
-      expect(result.current.update).toBeNull();
-
-      await act(async () => {
-        await result.current.checkNow();
-      });
-
-      expect(result.current.update).toEqual(RELEASE_011);
-      expect(stored().skippedVersion).toBeNull();
     });
   });
 

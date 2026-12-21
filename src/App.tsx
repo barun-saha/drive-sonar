@@ -176,36 +176,10 @@ export default function App() {
     fetchAppVersion();
   }, []);
 
-  const { autoCheck, lastChecked, update, setAutoCheck, checkNow, skipVersion } = useUpdateCheck({
+  const { autoCheck, lastChecked, update, setAutoCheck, skipVersion } = useUpdateCheck({
     installedVersion: appVersion,
     isScanning,
   });
-  const [checkingUpdate, setCheckingUpdate] = useState(false);
-
-  async function handleCheckUpdate() {
-    setCheckingUpdate(true);
-    const result = await checkNow();
-    setCheckingUpdate(false);
-    if (result.status === 'failed') {
-      notifications.show({
-        title: t('update.failedTitle'),
-        message: t('update.failedMessage'),
-        color: 'red',
-      });
-    } else if (result.status === 'available') {
-      notifications.show({
-        title: t('update.availableTitle'),
-        message: t('update.availableMessage', { version: result.version }),
-        color: 'blue',
-      });
-    } else {
-      notifications.show({
-        title: t('update.upToDateTitle'),
-        message: t('update.upToDateMessage', { version: appVersion }),
-        color: 'green',
-      });
-    }
-  }
 
   async function handleBrowse() {
     try {
@@ -487,16 +461,11 @@ export default function App() {
               <Text size="xs" c="dimmed">
                 {t('update.privacyNote')}
               </Text>
-              <Group gap="xs">
-                <Button variant="light" size="compact-sm" loading={checkingUpdate} onClick={handleCheckUpdate}>
-                  {t('update.checkNow')}
-                </Button>
-                {lastChecked !== null && (
-                  <Text size="xs" c="dimmed">
-                    {t('update.lastChecked', { date: formatDate(lastChecked) })}
-                  </Text>
-                )}
-              </Group>
+              {lastChecked !== null && (
+                <Text size="xs" c="dimmed">
+                  {t('update.lastChecked', { date: formatDate(lastChecked) })}
+                </Text>
+              )}
 
               <Text size="sm" c="dimmed" mt="xs">
                 {t('about.fonts')}{' '}
