@@ -37,7 +37,8 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
   const check = useCallback(async () => {
     try {
       const release = await fetchLatestRelease();
-      setState((prev) => ({ ...prev, lastChecked: Date.now(), latest: release }));
+      // A request that was already on its way when the user switched checks off must not bring the notice back
+      setState((prev) => (prev.autoCheck ? { ...prev, lastChecked: Date.now(), latest: release } : prev));
     } catch {
       // Silent on purpose: offline, rate-limited or timed out. The next launch tries again.
     }

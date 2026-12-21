@@ -117,6 +117,22 @@ describe('useUpdateCheck', () => {
       expect(fetchLatestRelease).toHaveBeenCalledTimes(1);
     });
 
+    it('is ignored when the user switches checks off while it is still on its way', async () => {
+      let finish!: (release: typeof RELEASE_011) => void;
+      vi.mocked(fetchLatestRelease).mockReturnValue(new Promise((resolve) => (finish = resolve)));
+      store({ lastChecked: NOW - 30 * DAY });
+      const { result } = setup();
+      await wait(AUTO_CHECK_DELAY_MS);
+      expect(fetchLatestRelease).toHaveBeenCalledTimes(1);
+
+      act(() => result.current.setAutoCheck(false));
+      await act(async () => finish(RELEASE_011));
+
+      expect(result.current.update).toBeNull();
+      expect(result.current.lastChecked).toBe(NOW - 30 * DAY);
+      expect(stored().latest).toBeNull();
+    });
+
     it('stays silent when the check fails, and is not retried until the next launch', async () => {
       vi.mocked(fetchLatestRelease).mockRejectedValue(new Error('offline'));
       store({ lastChecked: NOW - 30 * DAY });
