@@ -1,8 +1,9 @@
 /** GitHub's "latest release" endpoint. It never returns drafts or pre-releases. */
 export const LATEST_RELEASE_API_URL = 'https://api.github.com/repos/barun-saha/drive-sonar/releases/latest';
 
-/** The only pages the "View release" link may point to. */
-export const RELEASE_PAGE_PREFIX = 'https://github.com/barun-saha/drive-sonar/releases/';
+/** The only pages the "View release" link may point to: this project's releases on GitHub. */
+const RELEASE_PAGE_ORIGIN = 'https://github.com';
+const RELEASE_PAGE_PATH = '/barun-saha/drive-sonar/releases/';
 
 export const UPDATE_STORAGE_KEY = 'drive-sonar-update';
 
@@ -62,12 +63,30 @@ export function isDue(lastChecked: number | null, now: number): boolean {
   return lastChecked === null || lastChecked > now || now - lastChecked >= CHECK_INTERVAL_MS;
 }
 
+/**
+ * The page as a normalized link if it is on this project's GitHub releases, otherwise null. The text is parsed first,
+ * because a plain prefix check lets ".." segments (also as %2e%2e) walk out of the project once the browser resolves them.
+ */
+function releasePageUrl(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    const onProject =
+      url.origin === RELEASE_PAGE_ORIGIN &&
+      url.username === '' &&
+      url.password === '' &&
+      url.pathname.startsWith(RELEASE_PAGE_PATH);
+    return onProject ? url.href : null;
+  } catch {
+    return null; // not a URL at all
+  }
+}
+
 /** Accepts a release only if its version is readable and its page is on this project's GitHub releases. */
 function toRelease(version: unknown, url: unknown): LatestRelease | null {
   const clean = asVersion(version);
-  return clean !== null && typeof url === 'string' && url.startsWith(RELEASE_PAGE_PREFIX)
-    ? { version: clean, url }
-    : null;
+  const page = releasePageUrl(url);
+  return clean !== null && page !== null ? { version: clean, url: page } : null;
 }
 
 /** Falls back to defaults if the stored value is missing, malformed or hand-edited. */

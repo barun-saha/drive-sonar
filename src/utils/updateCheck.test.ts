@@ -125,6 +125,32 @@ describe('parseUpdateState', () => {
     expect(state(null)).toBeNull();
   });
 
+  it.each([
+    'https://github.com/barun-saha/drive-sonar/releases/../../../other/repo/releases/tag/v0.11.0',
+    'https://github.com/barun-saha/drive-sonar/releases/%2e%2e/%2e%2e/other/repo/releases/',
+    'http://github.com/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    'https://github.com.evil.example/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    'https://github.com@evil.example/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    'https://user:secret@github.com/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    'https://github.com:8443/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    'https://github.com/barun-saha/drive-sonar-fork/releases/tag/v0.11.0',
+    'https://github.com/barun-saha/drive-sonar/releases',
+    'javascript:alert(1)//github.com/barun-saha/drive-sonar/releases/',
+    'not a url',
+    '',
+  ])('rejects the release page %j', (url) => {
+    expect(parseUpdateState(JSON.stringify({ latest: { version: '0.11.0', url } })).latest).toBeNull();
+  });
+
+  it('stores the release page in normalized form, and keeps ordinary project pages', () => {
+    const latest = (url: string) => parseUpdateState(JSON.stringify({ latest: { version: '0.11.0', url } })).latest;
+    expect(latest('https://GitHub.com/barun-saha/drive-sonar/releases/./tag/v0.11.0')?.url).toBe(RELEASE_URL);
+    expect(latest('https://github.com/barun-saha/drive-sonar/releases/tag/v0.11.0?x=1#top')?.url).toBe(
+      RELEASE_URL + '?x=1#top',
+    );
+    expect(latest('https://github.com/barun-saha/drive-sonar/releases/latest')?.version).toBe('0.11.0');
+  });
+
   it('ignores a skipped version that is not a version', () => {
     expect(parseUpdateState('{"skippedVersion":"soon"}').skippedVersion).toBeNull();
     expect(parseUpdateState('{"skippedVersion":3}').skippedVersion).toBeNull();
