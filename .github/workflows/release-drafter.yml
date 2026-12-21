@@ -24,7 +24,7 @@ jobs:
         if: github.event_name != 'pull_request_target'
         id: version
         run: echo "version=$(jq -r .version src-tauri/tauri.conf.json)" >> "$GITHUB_OUTPUT"
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           version: ${{ steps.version.outputs.version }}
         env:
