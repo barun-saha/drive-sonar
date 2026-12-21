@@ -49,6 +49,8 @@ describe('useUpdateCheck', () => {
       expect(result.current.update).toBeNull();
       expect(result.current.lastChecked).toBe(NOW);
       expect(stored().lastChecked).toBe(NOW);
+      expect(result.current.lastSuccess).toBeNull(); // the baseline is not a check
+      expect(stored().lastSuccess).toBeNull();
     });
 
     it('waits for the app version before doing anything', async () => {
@@ -81,6 +83,8 @@ describe('useUpdateCheck', () => {
       expect(fetchLatestRelease).toHaveBeenCalledTimes(1);
       expect(result.current.update).toEqual(RELEASE_011);
       expect(result.current.lastChecked).toBe(NOW + AUTO_CHECK_DELAY_MS);
+      expect(result.current.lastSuccess).toBe(NOW + AUTO_CHECK_DELAY_MS);
+      expect(stored().lastSuccess).toBe(NOW + AUTO_CHECK_DELAY_MS);
       expect(stored().latest).toEqual(RELEASE_011);
     });
 
@@ -130,6 +134,7 @@ describe('useUpdateCheck', () => {
 
       expect(result.current.update).toBeNull();
       expect(result.current.lastChecked).toBe(NOW - 30 * DAY);
+      expect(result.current.lastSuccess).toBeNull();
       expect(stored().latest).toBeNull();
     });
 
@@ -142,6 +147,7 @@ describe('useUpdateCheck', () => {
       expect(fetchLatestRelease).toHaveBeenCalledTimes(1);
       expect(result.current.update).toBeNull();
       expect(result.current.lastChecked).toBe(NOW - 30 * DAY);
+      expect(result.current.lastSuccess).toBeNull();
 
       rerender({ installedVersion: '0.10.0', isScanning: true });
       rerender({ installedVersion: '0.10.0', isScanning: false });

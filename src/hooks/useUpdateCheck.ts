@@ -38,13 +38,14 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
     try {
       const release = await fetchLatestRelease();
       // A request that was already on its way when the user switched checks off must not bring the notice back
-      setState((prev) => (prev.autoCheck ? { ...prev, lastChecked: Date.now(), latest: release } : prev));
+      const now = Date.now();
+      setState((prev) => (prev.autoCheck ? { ...prev, lastChecked: now, lastSuccess: now, latest: release } : prev));
     } catch {
       // Silent on purpose: offline, rate-limited or timed out. The next launch tries again.
     }
   }, [setState]);
 
-  const { autoCheck, lastChecked } = state;
+  const { autoCheck, lastChecked, lastSuccess } = state;
   useEffect(() => {
     // One automatic attempt per session: a failed one is retried on the next launch, not after every scan
     if (!installedVersion || !autoCheck || isScanning || attemptedRef.current) return;
@@ -72,5 +73,5 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
   const skipVersion = () =>
     setState((prev) => (prev.latest === null ? prev : { ...prev, skippedVersion: prev.latest.version }));
 
-  return { autoCheck, lastChecked, update, setAutoCheck, skipVersion };
+  return { autoCheck, lastChecked, lastSuccess, update, setAutoCheck, skipVersion };
 }

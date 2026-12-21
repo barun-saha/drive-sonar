@@ -75,6 +75,7 @@ describe('parseUpdateState', () => {
   const full = {
     autoCheck: false,
     lastChecked: 1_800_000_000_000,
+    lastSuccess: 1_799_999_999_000,
     latest: { version: '0.11.0', url: RELEASE_URL },
     skippedVersion: '0.10.5',
   };
@@ -105,11 +106,18 @@ describe('parseUpdateState', () => {
     expect(parseUpdateState('{"autoCheck":true}').autoCheck).toBe(true);
   });
 
-  it('ignores a last-checked time that is not a finite number', () => {
-    expect(parseUpdateState('{"lastChecked":"yesterday"}').lastChecked).toBeNull();
-    expect(parseUpdateState('{"lastChecked":null}').lastChecked).toBeNull();
-    expect(parseUpdateState('{"lastChecked":1e999}').lastChecked).toBeNull();
-    expect(parseUpdateState('{"lastChecked":123}').lastChecked).toBe(123);
+  it.each(['lastChecked', 'lastSuccess'] as const)('ignores a %s time that is not a finite number', (key) => {
+    const time = (json: string) => parseUpdateState(`{"${key}":${json}}`)[key];
+    expect(time('"yesterday"')).toBeNull();
+    expect(time('null')).toBeNull();
+    expect(time('1e999')).toBeNull();
+    expect(time('123')).toBe(123);
+  });
+
+  it('keeps the two times apart, so a schedule start is never taken for a check', () => {
+    const parsed = parseUpdateState('{"lastChecked":123}');
+    expect(parsed.lastChecked).toBe(123);
+    expect(parsed.lastSuccess).toBeNull();
   });
 
   it('drops a stored release whose version or page is not acceptable', () => {

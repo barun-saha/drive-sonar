@@ -176,7 +176,7 @@ export default function App() {
     fetchAppVersion();
   }, []);
 
-  const { autoCheck, lastChecked, update, setAutoCheck, skipVersion } = useUpdateCheck({
+  const { autoCheck, lastSuccess, update, setAutoCheck, skipVersion } = useUpdateCheck({
     installedVersion: appVersion,
     isScanning,
   });
@@ -461,9 +461,9 @@ export default function App() {
               <Text size="xs" c="dimmed">
                 {t('update.privacyNote')}
               </Text>
-              {lastChecked !== null && (
+              {lastSuccess !== null && (
                 <Text size="xs" c="dimmed">
-                  {t('update.lastChecked', { date: formatDate(lastChecked) })}
+                  {t('update.lastChecked', { date: formatDate(lastSuccess) })}
                 </Text>
               )}
 

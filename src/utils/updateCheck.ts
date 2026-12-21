@@ -20,8 +20,10 @@ export interface LatestRelease {
 
 export interface UpdateState {
   autoCheck: boolean;
-  /** Epoch milliseconds of the last successful check; null until the first launch has been recorded */
+  /** Epoch milliseconds the weekly schedule counts from: the first launch, then each successful check. Not shown. */
   lastChecked: number | null;
+  /** Epoch milliseconds of the last check that reached GitHub; null if none has, and the only date shown to the user */
+  lastSuccess: number | null;
   latest: LatestRelease | null;
   skippedVersion: string | null;
 }
@@ -29,6 +31,7 @@ export interface UpdateState {
 export const DEFAULT_UPDATE_STATE: UpdateState = {
   autoCheck: true,
   lastChecked: null,
+  lastSuccess: null,
   latest: null,
   skippedVersion: null,
 };
@@ -45,6 +48,11 @@ export function parseVersion(text: string): [number, number, number] | null {
 function asVersion(value: unknown): string | null {
   const parts = typeof value === 'string' ? parseVersion(value) : null;
   return parts ? parts.join('.') : null;
+}
+
+/** A time in epoch milliseconds, or null if the value is not a finite number. */
+function asTimestamp(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 /** True only when both are versions and `candidate` is higher, so unreadable versions never trigger a notice. */
@@ -100,7 +108,8 @@ export function parseUpdateState(stored?: string): UpdateState {
   const latest = (raw.latest ?? {}) as Record<string, unknown>;
   return {
     autoCheck: raw.autoCheck !== false,
-    lastChecked: typeof raw.lastChecked === 'number' && Number.isFinite(raw.lastChecked) ? raw.lastChecked : null,
+    lastChecked: asTimestamp(raw.lastChecked),
+    lastSuccess: asTimestamp(raw.lastSuccess),
     latest: toRelease(latest.version, latest.url),
     skippedVersion: asVersion(raw.skippedVersion),
   };

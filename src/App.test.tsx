@@ -946,6 +946,22 @@ describe('App', () => {
       expect(storedUpdateState().autoCheck).toBe(false);
     });
 
+    it('shows no check date until a check has reached GitHub, however long ago the schedule started', async () => {
+      storeUpdateState({ lastChecked: Date.now() - 3 * 24 * 60 * 60 * 1000 }); // only the first-launch baseline
+      renderApp();
+      await openAbout();
+
+      expect(screen.queryByText(/Last checked:/)).not.toBeInTheDocument();
+    });
+
+    it('shows the date of the last successful check in the About dialog', async () => {
+      storeUpdateState({ lastSuccess: new Date(2026, 11, 20, 12).getTime() });
+      renderApp();
+      await openAbout();
+
+      expect(screen.getByText('Last checked: Dec 20, 2026')).toBeInTheDocument();
+    });
+
     it('shows the indicator in the status bar for a newer release and lets the user skip it', async () => {
       storeUpdateState({ latest: RELEASE });
       renderApp();
