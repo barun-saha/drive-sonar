@@ -138,6 +138,23 @@ describe('useUpdateCheck', () => {
       expect(stored().latest).toBeNull();
     });
 
+    it('is also ignored when checks are switched off and on again while it is still on its way', async () => {
+      let finish!: (release: typeof RELEASE_011) => void;
+      vi.mocked(fetchLatestRelease).mockReturnValue(new Promise((resolve) => (finish = resolve)));
+      store({ lastChecked: NOW - 30 * DAY });
+      const { result } = setup();
+      await wait(AUTO_CHECK_DELAY_MS);
+
+      act(() => result.current.setAutoCheck(false));
+      act(() => result.current.setAutoCheck(true));
+      await act(async () => finish(RELEASE_011));
+
+      expect(result.current.autoCheck).toBe(true);
+      expect(result.current.update).toBeNull();
+      expect(result.current.lastSuccess).toBeNull();
+      expect(stored().latest).toBeNull();
+    });
+
     it('stays silent when the check fails, and is not retried until the next launch', async () => {
       vi.mocked(fetchLatestRelease).mockRejectedValue(new Error('offline'));
       store({ lastChecked: NOW - 30 * DAY });

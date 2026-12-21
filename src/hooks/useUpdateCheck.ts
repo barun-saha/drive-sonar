@@ -33,13 +33,17 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
     getInitialValueInEffect: false,
   });
   const attemptedRef = useRef(false);
+  /** Bumped whenever the user touches the setting, so a request that started earlier can tell it is out of date */
+  const generationRef = useRef(0);
 
   const check = useCallback(async () => {
+    const startedGeneration = generationRef.current;
     try {
       const release = await fetchLatestRelease();
-      // A request that was already on its way when the user switched checks off must not bring the notice back
+      // A request already on its way when the user changed the setting, even off and on again, must not bring a notice back
+      if (generationRef.current !== startedGeneration) return;
       const now = Date.now();
-      setState((prev) => (prev.autoCheck ? { ...prev, lastChecked: now, lastSuccess: now, latest: release } : prev));
+      setState((prev) => ({ ...prev, lastChecked: now, lastSuccess: now, latest: release }));
     } catch {
       // Silent on purpose: offline, rate-limited or timed out. The next launch tries again.
     }
@@ -67,8 +71,10 @@ export function useUpdateCheck({ installedVersion, isScanning }: UseUpdateCheckO
     latest !== null && latest.version !== skippedVersion && isNewer(latest.version, installedVersion) ? latest : null;
 
   /** Turning the check off also forgets any pending notice, so nothing is shown that the user opted out of. */
-  const setAutoCheck = (enabled: boolean) =>
+  const setAutoCheck = (enabled: boolean) => {
+    generationRef.current += 1;
     setState((prev) => ({ ...prev, autoCheck: enabled, latest: enabled ? prev.latest : null }));
+  };
 
   const skipVersion = () =>
     setState((prev) => (prev.latest === null ? prev : { ...prev, skippedVersion: prev.latest.version }));
