@@ -9,6 +9,7 @@ import { getVersion } from '@tauri-apps/api/app';
 import { listen } from '@tauri-apps/api/event';
 import { open as openDialog } from '@tauri-apps/plugin-dialog';
 import { saveReportToTextFile } from './utils/exportReport';
+import { UPDATE_STORAGE_KEY, fetchLatestRelease } from './utils/updateCheck';
 import { notifications } from '@mantine/notifications';
 import { applyLanguage } from './i18n';
 
@@ -36,6 +37,11 @@ vi.mock('./i18n', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./i18n')>();
   return { ...actual, applyLanguage: vi.fn(actual.applyLanguage) };
 });
+
+vi.mock('./utils/updateCheck', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./utils/updateCheck')>()),
+  fetchLatestRelease: vi.fn(),
+}));
 
 vi.mock('./utils/exportReport', () => ({
   saveReportToTextFile: vi.fn().mockResolvedValue(true),
@@ -896,6 +902,110 @@ describe('App', () => {
 
       expect(show).toHaveBeenCalledWith(expect.objectContaining({ title: 'Advertencia de escaneo' }));
       show.mockRestore();
+    });
+  });
+  describe('update notice', () => {
+    const RELEASE = {
+      version: '0.11.0',
+      url: 'https://github.com/barun-saha/drive-sonar/releases/tag/v0.11.0',
+    };
+    const INDICATOR = 'Update available: v0.11.0';
+
+    /** A launch that is not the first and not due for a check, so only the stored state matters */
+    function storeUpdateState(state: object = {}) {
+      localStorage.setItem(UPDATE_STORAGE_KEY, JSON.stringify({ lastChecked: Date.now(), ...state }));
+    }
+
+    const storedUpdateState = () => JSON.parse(localStorage.getItem(UPDATE_STORAGE_KEY)!);
+
+    async function openAbout() {
+      fireEvent.click(screen.getByLabelText('Menu'));
+      fireEvent.click(await screen.findByText('About Drive Sonar'));
+      await screen.findByText('Check for updates automatically');
+    }
+
+    it('shows nothing on the very first launch, which only starts the clock', async () => {
+      renderApp();
+      await screen.findByRole('button', { name: 'Run Scan' });
+
+      await waitFor(() => expect(storedUpdateState().lastChecked).toEqual(expect.any(Number)));
+      expect(fetchLatestRelease).not.toHaveBeenCalled();
+      expect(screen.queryByLabelText(/Update available/)).not.toBeInTheDocument();
+    });
+
+    it('offers the setting, with a note about the network call, in the About dialog', async () => {
+      renderApp();
+      await openAbout();
+
+      const checkbox = screen.getByRole('checkbox', { name: 'Check for updates automatically' });
+      expect(checkbox).toBeChecked();
+      expect(screen.getByText(/Only contacts GitHub \(api\.github\.com\)/)).toBeInTheDocument();
+
+      fireEvent.click(checkbox);
+      await waitFor(() => expect(checkbox).not.toBeChecked());
+      expect(storedUpdateState().autoCheck).toBe(false);
+    });
+
+    it('shows no check date until a check has reached GitHub, however long ago the schedule started', async () => {
+      storeUpdateState({ lastChecked: Date.now() - 3 * 24 * 60 * 60 * 1000 }); // only the first-launch baseline
+      renderApp();
+      await openAbout();
+
+      expect(screen.queryByText(/Last checked:/)).not.toBeInTheDocument();
+    });
+
+    it('shows the date of the last successful check in the About dialog', async () => {
+      storeUpdateState({ lastSuccess: new Date(2026, 11, 20, 12).getTime() });
+      renderApp();
+      await openAbout();
+
+      expect(screen.getByText('Last checked: Dec 20, 2026')).toBeInTheDocument();
+    });
+
+    it('shows the indicator in the status bar for a newer release and lets the user skip it', async () => {
+      storeUpdateState({ latest: RELEASE });
+      renderApp();
+
+      const indicator = await screen.findByLabelText(INDICATOR);
+      expect(indicator).toHaveTextContent('v0.11.0');
+
+      fireEvent.click(indicator);
+      expect(await screen.findByText('Version 0.11.0 is available (you have 0.6.0).')).toBeInTheDocument();
+      expect(await screen.findByRole('link', { name: 'View release' })).toHaveAttribute('href', RELEASE.url);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Skip this version' }));
+      await waitFor(() => expect(screen.queryByLabelText(INDICATOR)).not.toBeInTheDocument());
+      expect(storedUpdateState().skippedVersion).toBe('0.11.0');
+    });
+
+    it('keeps the indicator away while a scan is running', async () => {
+      storeUpdateState({ latest: RELEASE });
+      let finishScan!: (payload: unknown) => void;
+      vi.mocked(invoke).mockImplementation(async (cmd) => {
+        if (cmd === 'get_disk_info') return { total_bytes: 500000000, free_bytes: 200000000 };
+        if (cmd === 'scan_directory') return new Promise((resolve) => (finishScan = resolve));
+        return null;
+      });
+      renderApp();
+      await screen.findByLabelText(INDICATOR);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Run Scan' }));
+      await waitFor(() => expect(invoke).toHaveBeenCalledWith('scan_directory', expect.anything()));
+      expect(screen.queryByLabelText(INDICATOR)).not.toBeInTheDocument();
+
+      await act(async () =>
+        finishScan({
+          current_id: 0,
+          current_path: '/Users/testuser',
+          parent_id: null,
+          ancestors: [],
+          items: [],
+          extension_stats: [],
+          top_files: [],
+          total_scanned_items: 0,
+        }),
+      );
+      expect(await screen.findByLabelText(INDICATOR)).toBeInTheDocument();
     });
   });
 });

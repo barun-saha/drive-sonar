@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import i18n, { applyLanguage, formatDecimal, formatNumber, translateAroundSlot } from './index';
+import i18n, { applyLanguage, formatDate, formatDecimal, formatNumber, translateAroundSlot } from './index';
 import { formatBytes, formatPercent } from '../utils/format';
 import { ageGroupLabel } from '../utils/ageGroup';
 
@@ -134,6 +134,18 @@ describe('formatNumber', () => {
     expect(formatNumber(1374220)).toBe('1.374.220');
     await applyLanguage('bn');
     expect(formatNumber(1374220)).toBe('13,74,220');
+  });
+});
+
+describe('formatDate', () => {
+  const noon = new Date(2026, 11, 20, 12).getTime(); // local time, so the date is the same in every time zone
+
+  it('formats in the active language, always with Latin digits', async () => {
+    expect(formatDate(noon)).toBe('Dec 20, 2026');
+    await applyLanguage('de');
+    expect(formatDate(noon)).toBe('20.12.2026');
+    await applyLanguage('bn');
+    expect(formatDate(noon)).toContain('2026'); // Bengali digits would not match
   });
 });
 

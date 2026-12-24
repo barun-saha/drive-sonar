@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { ActionIcon, Anchor, Button, Code, Collapse, Group, Stack, Text, Menu, Modal } from '@mantine/core';
+import { ActionIcon, Anchor, Button, Checkbox, Code, Collapse, Group, Stack, Text, Menu, Modal } from '@mantine/core';
 import { useMantineColorScheme, useComputedColorScheme } from '@mantine/core';
 import { useDisclosure, useLocalStorage } from '@mantine/hooks';
 import { Notifications, notifications } from '@mantine/notifications';
@@ -13,9 +13,10 @@ import { listen } from '@tauri-apps/api/event';
 import { Toolbar } from './components/Toolbar';
 import { Workspace } from './components/Workspace';
 import { StatusBar } from './components/StatusBar';
+import { useUpdateCheck } from './hooks/useUpdateCheck';
 import { saveReportToTextFile } from './utils/exportReport';
 import { formatBytes } from './utils/format';
-import i18n, { applyLanguage } from './i18n';
+import i18n, { applyLanguage, formatDate } from './i18n';
 import { LANGUAGES, LANGUAGE_STORAGE_KEY, parseLanguageSetting, type LanguageSetting } from './i18n/languages';
 import thirdPartyNotices from '../THIRD_PARTY_NOTICES.md?raw';
 
@@ -174,6 +175,11 @@ export default function App() {
     }
     fetchAppVersion();
   }, []);
+
+  const { autoCheck, lastSuccess, update, setAutoCheck, skipVersion } = useUpdateCheck({
+    installedVersion: appVersion,
+    isScanning,
+  });
 
   async function handleBrowse() {
     try {
@@ -446,6 +452,21 @@ export default function App() {
                 </Group>
               )}
 
+              <Checkbox
+                mt="xs"
+                label={t('update.autoCheck')}
+                checked={autoCheck}
+                onChange={(event) => setAutoCheck(event.currentTarget.checked)}
+              />
+              <Text size="xs" c="dimmed">
+                {t('update.privacyNote')}
+              </Text>
+              {lastSuccess !== null && (
+                <Text size="xs" c="dimmed">
+                  {t('update.lastChecked', { date: formatDate(lastSuccess) })}
+                </Text>
+              )}
+
               <Text size="sm" c="dimmed" mt="xs">
                 {t('about.fonts')}{' '}
                 <Anchor
@@ -568,6 +589,7 @@ export default function App() {
         scanPath={scanPath}
         rootScanBytes={rootStats?.totalBytes ?? 0}
         warningCount={warningCount}
+        update={update && { ...update, currentVersion: appVersion, onSkip: skipVersion }}
       />
     </div>
   );

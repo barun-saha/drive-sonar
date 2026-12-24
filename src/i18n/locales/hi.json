@@ -67,6 +67,16 @@
     "showLicense": "लाइसेंस दिखाएँ",
     "hideLicense": "लाइसेंस छिपाएँ"
   },
+  "update": {
+    "indicator": "अपडेट उपलब्ध: v{{version}}",
+    "available": "संस्करण {{version}} उपलब्ध है (आपके पास {{current}} है)।",
+    "packageHint": "यदि आपने Drive Sonar को पैकेज मैनेजर (winget, Chocolatey, Scoop या Snap) से इंस्टॉल किया है, तो उसी से अपडेट करें।",
+    "viewRelease": "रिलीज़ देखें",
+    "skip": "यह संस्करण छोड़ें",
+    "autoCheck": "अपडेट अपने-आप जाँचें",
+    "privacyNote": "संस्करणों की तुलना के लिए केवल GitHub (api.github.com) से संपर्क करता है। GitHub आपका IP पता देख सकता है।",
+    "lastChecked": "अंतिम जाँच: {{date}}"
+  },
   "notify": {
     "scanWarning": "स्कैन चेतावनी",
     "error": "त्रुटि",

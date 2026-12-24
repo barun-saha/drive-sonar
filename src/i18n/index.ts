@@ -60,6 +60,11 @@ export function formatNumber(value: number, options?: Intl.NumberFormatOptions):
   return value.toLocaleString(`${i18n.language}-u-nu-latn`, options);
 }
 
+/** A calendar date in the active language, always with Latin digits like the numbers elsewhere. */
+export function formatDate(timestamp: number): string {
+  return new Date(timestamp).toLocaleDateString(`${i18n.language}-u-nu-latn`, { dateStyle: 'medium' });
+}
+
 /** A fixed number of decimals in the active language's separator (1.5 -> "1,50" in German), never grouped. */
 export function formatDecimal(value: number, fractionDigits: number): string {
   return formatNumber(value, {
