@@ -134,7 +134,7 @@
   },
   "spaceMap": {
     "title": "Mapa de distribución del espacio (12 principales)",
-    "clickToOpen": "Haz clic en el bloque para abrirlo en el administrador de archivos",
+    "clickToOpen": "Haz clic para abrir en el administrador de archivos",
     "empty": "No hay elementos no vacíos que mostrar en este ámbito."
   },
   "extensions": {
