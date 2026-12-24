@@ -178,13 +178,10 @@ pub async fn scan_directory<R: Runtime>(
                     .cancel_flag
                     .lock()
                     .map_err(|_| "Failed to lock scan state")?;
-                if state.scan_generation.load(AtomicOrdering::SeqCst) != scan_generation {
-                    return Err("Scan was superseded by a newer request".into());
-                }
-                // Cancelled after the walk finished but before its result was stored
-                if scan_cancel_flag.load(AtomicOrdering::Relaxed) {
-                    return Err(SCAN_CANCELLED.into());
-                }
+                ensure_committable(
+                    state.scan_generation.load(AtomicOrdering::SeqCst) != scan_generation,
+                    scan_cancel_flag.load(AtomicOrdering::Relaxed),
+                )?;
 
                 let mut state_arena = state.arena.write().map_err(|_| "Failed to lock state")?;
                 state_arena.nodes = completed_arena;
@@ -209,6 +206,18 @@ pub async fn scan_directory<R: Runtime>(
         Ok(Err(e)) => Err(e),
         Err(e) => Err(format!("Task failed: {}", e)),
     }
+}
+
+/// Rejects a finished walk whose result must not replace the stored tree. A newer scan also sets
+/// the older one's cancel flag, so being superseded is checked first.
+pub(crate) fn ensure_committable(superseded: bool, cancelled: bool) -> Result<(), String> {
+    if superseded {
+        return Err("Scan was superseded by a newer request".into());
+    }
+    if cancelled {
+        return Err(SCAN_CANCELLED.into());
+    }
+    Ok(())
 }
 
 /// Tauri command to retrieve the directory payload for a given node ID in the arena tree.

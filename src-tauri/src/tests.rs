@@ -1494,3 +1494,19 @@ fn test_scan_warning_kind_names_match_the_frontend() {
     );
     assert_eq!(name(ScanWarningKind::DepthLimit), r#""depthLimit""#);
 }
+
+#[test]
+fn test_ensure_committable_rejects_superseded_and_cancelled_scans() {
+    use crate::commands::scan::ensure_committable;
+
+    assert!(ensure_committable(false, false).is_ok());
+    assert_eq!(
+        ensure_committable(false, true).unwrap_err(),
+        crate::scanner::SCAN_CANCELLED
+    );
+    // A superseded scan is also flagged as cancelled, and must not be reported as a user cancel
+    assert_eq!(
+        ensure_committable(true, true).unwrap_err(),
+        "Scan was superseded by a newer request"
+    );
+}
