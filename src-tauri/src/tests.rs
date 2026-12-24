@@ -609,7 +609,7 @@ fn test_scan_dir_parallel() {
         get_dev(root_path),
         &filter2,
     );
-    assert!(res_cancelled.is_err());
+    assert_eq!(res_cancelled.unwrap_err(), crate::scanner::SCAN_CANCELLED);
 
     // Test depth limit
     let depth_exceeded_count2 = AtomicUsize::new(0);
@@ -1493,4 +1493,20 @@ fn test_scan_warning_kind_names_match_the_frontend() {
         r#""otherFilesystem""#
     );
     assert_eq!(name(ScanWarningKind::DepthLimit), r#""depthLimit""#);
+}
+
+#[test]
+fn test_ensure_committable_rejects_superseded_and_cancelled_scans() {
+    use crate::commands::scan::ensure_committable;
+
+    assert!(ensure_committable(false, false).is_ok());
+    assert_eq!(
+        ensure_committable(false, true).unwrap_err(),
+        crate::scanner::SCAN_CANCELLED
+    );
+    // A superseded scan is also flagged as cancelled, and must not be reported as a user cancel
+    assert_eq!(
+        ensure_committable(true, true).unwrap_err(),
+        "Scan was superseded by a newer request"
+    );
 }

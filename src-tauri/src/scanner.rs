@@ -7,6 +7,9 @@ use std::sync::Mutex;
 
 use crate::models::{DirEntry, DiskNode, FileIdentity, HardlinkIds};
 
+/// Error code a cancelled scan returns. The frontend shows its own translated text for it.
+pub const SCAN_CANCELLED: &str = "scan-cancelled";
+
 pub mod default;
 #[cfg(target_os = "linux")]
 pub mod linux;
@@ -88,7 +91,7 @@ pub fn scan_dir_parallel(
     hardlink_ids: &HardlinkIds,
 ) -> Result<(), String> {
     if cancel_flag.load(AtomicOrdering::Relaxed) {
-        return Err("Scan was cancelled".to_string());
+        return Err(SCAN_CANCELLED.to_string());
     }
 
     if depth > 256 {

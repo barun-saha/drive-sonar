@@ -82,3 +82,6 @@ export interface DirNode {
   path: string;
   size: number;
 }
+
+/** Error code of a cancelled scan; must match SCAN_CANCELLED in src-tauri/src/scanner.rs */
+export const SCAN_CANCELLED = 'scan-cancelled';

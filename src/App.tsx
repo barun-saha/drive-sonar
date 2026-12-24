@@ -31,6 +31,7 @@ import {
   DirNode,
   UiDiskNode,
   TrashedTotals,
+  SCAN_CANCELLED,
 } from './types';
 
 const NO_TRASHED: TrashedTotals = { count: 0, bytes: 0 };
@@ -276,11 +277,11 @@ export default function App() {
       });
     } catch (error) {
       if (activeScanGenerationRef.current === scanGeneration && scanGenerationRef.current === scanGeneration) {
-        notifications.show({
-          title: i18n.t('notify.scanFailed'),
-          message: String(error),
-          color: 'red',
-        });
+        notifications.show(
+          String(error) === SCAN_CANCELLED
+            ? { message: i18n.t('notify.scanCancelled') }
+            : { title: i18n.t('notify.scanFailed'), message: String(error), color: 'red' },
+        );
       }
     } finally {
       if (activeScanGenerationRef.current === scanGeneration) {

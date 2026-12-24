@@ -90,6 +90,7 @@
     "error": "Fehler",
     "pickerFailed": "Die Verzeichnisauswahl konnte nicht geöffnet werden: {{error}}",
     "scanFailed": "Scan fehlgeschlagen",
+    "scanCancelled": "Der Scan wurde abgebrochen",
     "navigationFailed": "Navigation fehlgeschlagen",
     "noDataTitle": "Keine Daten zum Exportieren",
     "noDataMessage": "Bitte führe einen Scan durch, bevor du einen Bericht speicherst.",
