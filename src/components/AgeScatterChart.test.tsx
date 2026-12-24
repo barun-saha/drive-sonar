@@ -93,7 +93,7 @@ describe('AgeScatterChart', () => {
       expect(screen.getByText('large_file.iso')).toBeInTheDocument();
       // Issue #24: verify full path and hint are rendered
       expect(screen.getByText('/downloads/large_file.iso')).toBeInTheDocument();
-      expect(screen.getByText('Click point to open in file manager')).toBeInTheDocument();
+      expect(screen.getByText('Click to open in file manager')).toBeInTheDocument();
       expect(screen.getByText('Modified: 2 months ago')).toBeInTheDocument();
       // Issue #112: verify category row is rendered
       expect(screen.getByText('Category: Installers')).toBeInTheDocument();

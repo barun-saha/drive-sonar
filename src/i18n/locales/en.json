@@ -144,7 +144,7 @@
     "modified_one": "Modified: {{n}} month ago",
     "modified_other": "Modified: {{n}} months ago",
     "category": "Category: {{category}}",
-    "clickToOpen": "Click point to open in file manager",
+    "clickToOpen": "Click to open in file manager",
     "groupsLabel": "Age groups",
     "openFile": "Open {{name}} in file manager",
     "recent": "Recent (≤ {{recent}} mo)",

@@ -151,7 +151,7 @@
     "modified_many": "Modificado: hace {{n}} meses",
     "modified_other": "Modificado: hace {{n}} meses",
     "category": "Categoría: {{category}}",
-    "clickToOpen": "Haz clic en el punto para abrirlo en el administrador de archivos",
+    "clickToOpen": "Haz clic para abrir en el administrador de archivos",
     "groupsLabel": "Grupos de antigüedad",
     "openFile": "Abrir {{name}} en el administrador de archivos",
     "recent": "Reciente (≤ {{recent}} meses)",
