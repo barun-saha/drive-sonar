@@ -99,7 +99,7 @@
   "list": {
     "ariaLabel": "Dateien und Ordner",
     "clickToOpen": "Zum Öffnen klicken",
-    "openInExplorer": "Im Datei-Explorer öffnen",
+    "openInExplorer": "Im Dateimanager öffnen",
     "moveToTrash": "In den Papierkorb verschieben",
     "percentOfFolder": "% des aktuellen Ordners",
     "empty": "Dieses Verzeichnis ist leer.",
@@ -128,7 +128,7 @@
   },
   "spaceMap": {
     "title": "Speicherverteilung (Top 12)",
-    "clickToOpen": "Block anklicken, um im Datei-Explorer zu öffnen",
+    "clickToOpen": "Anklicken, um im Dateimanager zu öffnen",
     "empty": "Keine nicht leeren Elemente für die Karte in diesem Bereich."
   },
   "extensions": {
@@ -144,9 +144,9 @@
     "modified_one": "Geändert: vor {{n}} Monat",
     "modified_other": "Geändert: vor {{n}} Monaten",
     "category": "Kategorie: {{category}}",
-    "clickToOpen": "Punkt anklicken, um im Datei-Explorer zu öffnen",
+    "clickToOpen": "Anklicken, um im Dateimanager zu öffnen",
     "groupsLabel": "Altersgruppen",
-    "openFile": "{{name}} im Datei-Explorer öffnen",
+    "openFile": "{{name}} im Dateimanager öffnen",
     "recent": "Neu (≤ {{recent}} Mon.)",
     "aging": "Mittel ({{recent}}–{{aging}} Mon.)",
     "old": "Alt (> {{aging}} Mon.)"

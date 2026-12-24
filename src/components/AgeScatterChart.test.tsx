@@ -93,7 +93,7 @@ describe('AgeScatterChart', () => {
       expect(screen.getByText('large_file.iso')).toBeInTheDocument();
       // Issue #24: verify full path and hint are rendered
       expect(screen.getByText('/downloads/large_file.iso')).toBeInTheDocument();
-      expect(screen.getByText('Click point to open in Files Explorer')).toBeInTheDocument();
+      expect(screen.getByText('Click to open in file manager')).toBeInTheDocument();
       expect(screen.getByText('Modified: 2 months ago')).toBeInTheDocument();
       // Issue #112: verify category row is rendered
       expect(screen.getByText('Category: Installers')).toBeInTheDocument();
@@ -128,7 +128,7 @@ describe('AgeScatterChart', () => {
       </svg>,
     );
 
-    const point = screen.getByRole('button', { name: 'Open archive.zip in Files Explorer' });
+    const point = screen.getByRole('button', { name: 'Open archive.zip in file manager' });
     await user.tab(); // Scale switch
     await user.tab(); // Recent legend chip
     await user.tab(); // Aging legend chip
@@ -193,13 +193,13 @@ describe('AgeScatterChart', () => {
       render(<svg>{cloneElement(shape, { cx: 10, cy: 10, payload })}</svg>).container.querySelector('circle')!;
 
     const labelled = point({ fileName: 'movie.mkv', filePath: '/media/movie.mkv', sizeMB: 700 });
-    expect(labelled).toHaveAttribute('aria-label', 'Open movie.mkv in Files Explorer');
-    expect(labelled.querySelector('title')!.textContent).toBe('movie.mkv\n/media/movie.mkv\nOpen in Files Explorer');
+    expect(labelled).toHaveAttribute('aria-label', 'Open movie.mkv in file manager');
+    expect(labelled.querySelector('title')!.textContent).toBe('movie.mkv\n/media/movie.mkv\nOpen in file manager');
 
     // A point without data must still render rather than throw
     const bare = point(undefined);
-    expect(bare).toHaveAttribute('aria-label', 'Open  in Files Explorer');
-    expect(bare.querySelector('title')!.textContent).toBe('\n\nOpen in Files Explorer');
+    expect(bare).toHaveAttribute('aria-label', 'Open  in file manager');
+    expect(bare.querySelector('title')!.textContent).toBe('\n\nOpen in file manager');
   });
 
   // Issue #24: Test error notification when open_in_explorer fails on point click

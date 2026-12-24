@@ -2,7 +2,7 @@
 
 ## Bundled fonts
 
-Drive Sonar bundles the Latin subsets of Inter and JetBrains Mono, installed from the
+Drive Sonar bundles the Latin and Cyrillic subsets of Inter and JetBrains Mono, installed from the
 `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` npm packages. The Bengali and Devanagari
 fonts used for the Bengali and Hindi translations come from the `@fontsource-variable/noto-sans-bengali` and
 `@fontsource-variable/noto-sans-devanagari` packages and are loaded only when one of those languages is selected.

@@ -129,7 +129,7 @@ describe('ItemList', () => {
 
     renderWithMantine(<ItemList payload={mockPayload} onNavigate={vi.fn()} onRefresh={vi.fn()} />);
 
-    const openIcons = screen.getAllByTitle('Open in Files Explorer');
+    const openIcons = screen.getAllByTitle('Open in file manager');
     fireEvent.click(openIcons[0]);
 
     expect(invoke).toHaveBeenCalledWith('open_in_explorer', { nodeId: 10 });
@@ -140,7 +140,7 @@ describe('ItemList', () => {
 
     renderWithMantine(<ItemList payload={mockPayload} onNavigate={vi.fn()} onRefresh={vi.fn()} />);
 
-    const openIcons = screen.getAllByTitle('Open in Files Explorer');
+    const openIcons = screen.getAllByTitle('Open in file manager');
     fireEvent.click(openIcons[0]);
 
     await waitFor(() => {
@@ -285,7 +285,7 @@ describe('ItemList', () => {
       renderWithMantine(<ItemList payload={mockPayload} onNavigate={onNavigate} onRefresh={vi.fn()} />);
 
       fireEvent.keyDown(list(), { key: 'Home' });
-      fireEvent.keyDown(screen.getAllByTitle('Open in Files Explorer')[0], { key: 'Enter' });
+      fireEvent.keyDown(screen.getAllByTitle('Open in file manager')[0], { key: 'Enter' });
       expect(onNavigate).not.toHaveBeenCalled();
     });
 
@@ -296,14 +296,14 @@ describe('ItemList', () => {
 
       fireEvent.contextMenu(screen.getByText('Folder A'));
       await screen.findByText('Move to Trash');
-      expect(menuLabels()).toEqual(['Open folder', 'Open in Files Explorer', 'Move to Trash']);
+      expect(menuLabels()).toEqual(['Open folder', 'Open in file manager', 'Move to Trash']);
 
       fireEvent.keyDown(screen.getByText('Move to Trash'), { key: 'Escape' });
       await waitFor(() => expect(menuLabels()).toEqual([]));
 
       fireEvent.contextMenu(screen.getByText('File B.txt'));
       await screen.findByText('Move to Trash');
-      expect(menuLabels()).toEqual(['Open in Files Explorer', 'Move to Trash']);
+      expect(menuLabels()).toEqual(['Open in file manager', 'Move to Trash']);
     });
 
     it('sends the context menu Trash action through the confirmation modal', async () => {
@@ -318,8 +318,7 @@ describe('ItemList', () => {
 
     it('makes only the selected row buttons tabbable', () => {
       renderWithMantine(<ItemList payload={mockPayload} onNavigate={vi.fn()} onRefresh={vi.fn()} />);
-      const tabbable = () =>
-        screen.getAllByTitle(/Open in Files Explorer|Move to Trash/).filter((b) => b.tabIndex === 0);
+      const tabbable = () => screen.getAllByTitle(/Open in file manager|Move to Trash/).filter((b) => b.tabIndex === 0);
 
       expect(tabbable()).toHaveLength(0);
 

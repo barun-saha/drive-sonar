@@ -105,7 +105,7 @@
   "list": {
     "ariaLabel": "Archivos y carpetas",
     "clickToOpen": "Haz clic para abrir",
-    "openInExplorer": "Abrir en el explorador de archivos",
+    "openInExplorer": "Abrir en el administrador de archivos",
     "moveToTrash": "Mover a la Papelera",
     "percentOfFolder": "% de la carpeta actual",
     "empty": "Este directorio está vacío.",
@@ -134,7 +134,7 @@
   },
   "spaceMap": {
     "title": "Mapa de distribución del espacio (12 principales)",
-    "clickToOpen": "Haz clic en el bloque para abrirlo en el explorador de archivos",
+    "clickToOpen": "Haz clic para abrir en el administrador de archivos",
     "empty": "No hay elementos no vacíos que mostrar en este ámbito."
   },
   "extensions": {
@@ -151,9 +151,9 @@
     "modified_many": "Modificado: hace {{n}} meses",
     "modified_other": "Modificado: hace {{n}} meses",
     "category": "Categoría: {{category}}",
-    "clickToOpen": "Haz clic en el punto para abrirlo en el explorador de archivos",
+    "clickToOpen": "Haz clic para abrir en el administrador de archivos",
     "groupsLabel": "Grupos de antigüedad",
-    "openFile": "Abrir {{name}} en el explorador de archivos",
+    "openFile": "Abrir {{name}} en el administrador de archivos",
     "recent": "Reciente (≤ {{recent}} meses)",
     "aging": "Intermedio ({{recent}}–{{aging}} meses)",
     "old": "Antiguo (> {{aging}} meses)"

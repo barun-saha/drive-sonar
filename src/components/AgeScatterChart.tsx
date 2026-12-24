@@ -83,7 +83,7 @@ export function AgeScatterChart({ files = [] }: AgeScatterChartProps) {
   const reduceMotion = useReducedMotion();
   const referenceLines = useMemo(ageReferenceLines, [t]);
 
-  // Issue #24: Open file location in native OS explorer
+  // Issue #24: Open file location in file manager
   const handleOpenInExplorer = async (fileId?: number) => {
     if (typeof fileId !== 'number') return;
     try {

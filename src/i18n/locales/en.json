@@ -99,7 +99,7 @@
   "list": {
     "ariaLabel": "Files and folders",
     "clickToOpen": "Click to open",
-    "openInExplorer": "Open in Files Explorer",
+    "openInExplorer": "Open in file manager",
     "moveToTrash": "Move to Trash",
     "percentOfFolder": "% of current folder",
     "empty": "This directory is empty.",
@@ -128,7 +128,7 @@
   },
   "spaceMap": {
     "title": "Top 12 Space Distribution Map",
-    "clickToOpen": "Click block to open in File Explorer",
+    "clickToOpen": "Click to open in file manager",
     "empty": "No non-empty items to map in this scope."
   },
   "extensions": {
@@ -144,9 +144,9 @@
     "modified_one": "Modified: {{n}} month ago",
     "modified_other": "Modified: {{n}} months ago",
     "category": "Category: {{category}}",
-    "clickToOpen": "Click point to open in Files Explorer",
+    "clickToOpen": "Click to open in file manager",
     "groupsLabel": "Age groups",
-    "openFile": "Open {{name}} in Files Explorer",
+    "openFile": "Open {{name}} in file manager",
     "recent": "Recent (≤ {{recent}} mo)",
     "aging": "Aging ({{recent}}–{{aging}} mo)",
     "old": "Old (> {{aging}} mo)"

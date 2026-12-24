@@ -23,6 +23,7 @@ describe('applyLanguage', () => {
     ['hi', 'स्कैन शुरू करें'],
     ['es', 'Iniciar escaneo'],
     ['de', 'Scan starten'],
+    ['uk', 'Почати сканування'],
   ] as const)('switches to %s', async (code, runScan) => {
     await applyLanguage(code);
     expect(i18n.t('toolbar.runScan')).toBe(runScan);
@@ -124,6 +125,16 @@ describe('plural forms', () => {
     expect(i18n.t('toolbar.fileCount', { count: 1_000_000, n: '1,000,000' })).toBe('1,000,000 archivos');
     await applyLanguage('de');
     expect(i18n.t('toolbar.fileCount', { count: 2, n: '2' })).toBe('2 Dateien');
+    await applyLanguage('uk');
+    for (const [count, expected] of [
+      [1, '1 файл'],
+      [3, '3 файли'],
+      [5, '5 файлів'],
+      [11, '11 файлів'],
+      [21, '21 файл'],
+    ] as const) {
+      expect(i18n.t('toolbar.fileCount', { count, n: String(count) })).toBe(expected);
+    }
   });
 });
 

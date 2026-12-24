@@ -1,11 +1,11 @@
-//! File operation commands such as opening items in the OS explorer or trashing files.
+//! File operation commands such as opening items in the file manager or trashing files.
 
 use tauri::State;
 
 use crate::models::AppState;
 use crate::tree::{get_node_path, is_protected_path, remove_node_from_tree};
 
-/// Tauri command to reveal a node in the native system file explorer.
+/// Tauri command to reveal a node in the native file manager.
 #[tauri::command]
 pub fn open_in_explorer(node_id: u32, state: State<'_, AppState>) -> Result<(), String> {
     let (path, is_dir) = {

@@ -125,7 +125,7 @@ describe('SizeChart', () => {
     renderWithMantine(folderTooltip);
     expect(screen.getByText('Photos')).toBeInTheDocument();
     expect(screen.getByText('Folder')).toBeInTheDocument();
-    expect(screen.getByText('Click block to open in File Explorer')).toBeInTheDocument();
+    expect(screen.getByText('Click to open in file manager')).toBeInTheDocument();
 
     const fileTooltip = content({
       active: true,
@@ -133,7 +133,7 @@ describe('SizeChart', () => {
     });
     renderWithMantine(fileTooltip);
     expect(screen.getByText('Video.mp4')).toBeInTheDocument();
-    expect(screen.getAllByText('Click block to open in File Explorer')).toHaveLength(2);
+    expect(screen.getAllByText('Click to open in file manager')).toHaveLength(2);
 
     const nullTooltip = content({ active: false, payload: [] });
     expect(nullTooltip).toBeNull();
