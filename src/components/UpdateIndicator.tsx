@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { Button, Group, Popover, Stack, Text, UnstyledButton } from '@mantine/core';
+import { Button, Group, Stack, Text } from '@mantine/core';
 import { CircleArrowUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+
+import { StatusBarPopover } from './StatusBarPopover';
 
 interface UpdateIndicatorProps {
   /** The newer version, as plain "1.2.3" */
@@ -15,34 +16,15 @@ interface UpdateIndicatorProps {
 /** Quiet status-bar entry that opens a small card: what is new, where to get it, and a way to dismiss it. */
 export function UpdateIndicator({ version, url, currentVersion, onSkip }: UpdateIndicatorProps) {
   const { t } = useTranslation();
-  const [opened, setOpened] = useState(false);
-  const label = t('update.indicator', { version });
 
   return (
-    <Popover
-      opened={opened}
-      onChange={setOpened}
-      position="top-end"
-      width={300}
-      shadow="md"
-      withArrow
-      hideDetached={false}
-      transitionProps={{ duration: 0 }}
+    <StatusBarPopover
+      icon={CircleArrowUp}
+      text={`v${version}`}
+      label={t('update.indicator', { version })}
+      color="var(--mantine-color-blue-filled)"
     >
-      <Popover.Target>
-        <UnstyledButton
-          onClick={() => setOpened((current) => !current)}
-          aria-label={label}
-          title={label}
-          style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--mantine-color-blue-filled)' }}
-        >
-          <CircleArrowUp size={14} aria-hidden />
-          <Text span size="xs" fw={600} inherit style={{ whiteSpace: 'nowrap' }}>
-            v{version}
-          </Text>
-        </UnstyledButton>
-      </Popover.Target>
-      <Popover.Dropdown>
+      {(close) => (
         <Stack gap="xs">
           <Text size="sm" fw={500}>
             {t('update.available', { version, current: currentVersion })}
@@ -56,7 +38,7 @@ export function UpdateIndicator({ version, url, currentVersion, onSkip }: Update
               color="gray"
               size="compact-sm"
               onClick={() => {
-                setOpened(false);
+                close();
                 onSkip();
               }}
             >
@@ -68,13 +50,13 @@ export function UpdateIndicator({ version, url, currentVersion, onSkip }: Update
               target="_blank"
               rel="noopener noreferrer"
               size="compact-sm"
-              onClick={() => setOpened(false)}
+              onClick={close}
             >
               {t('update.viewRelease')}
             </Button>
           </Group>
         </Stack>
-      </Popover.Dropdown>
-    </Popover>
+      )}
+    </StatusBarPopover>
   );
 }

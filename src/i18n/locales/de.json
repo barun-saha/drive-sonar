@@ -35,6 +35,15 @@
     "warnings_one": "{{n}} Warnung",
     "warnings_other": "{{n}} Warnungen"
   },
+  "warnings": {
+    "title": "Scan-Warnungen",
+    "inaccessible_one": "{{n}} Speicherort war nicht zugänglich und wurde übersprungen.",
+    "inaccessible_other": "{{n}} Speicherorte waren nicht zugänglich und wurden übersprungen.",
+    "otherFilesystem_one": "{{n}} Speicherort auf einem anderen Dateisystem wurde absichtlich übersprungen.",
+    "otherFilesystem_other": "{{n}} Speicherorte auf anderen Dateisystemen wurden absichtlich übersprungen.",
+    "depthLimit_one": "{{n}} Pfad hat die maximale Scantiefe (256) überschritten.",
+    "depthLimit_other": "{{n}} Pfade haben die maximale Scantiefe (256) überschritten."
+  },
   "menu": {
     "label": "Menü",
     "application": "Anwendung",
@@ -78,7 +87,6 @@
     "lastChecked": "Zuletzt geprüft: {{date}}"
   },
   "notify": {
-    "scanWarning": "Scan-Warnung",
     "error": "Fehler",
     "pickerFailed": "Die Verzeichnisauswahl konnte nicht geöffnet werden: {{error}}",
     "scanFailed": "Scan fehlgeschlagen",

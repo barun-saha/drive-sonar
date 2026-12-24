@@ -12,6 +12,7 @@ import { saveReportToTextFile } from './utils/exportReport';
 import { UPDATE_STORAGE_KEY, fetchLatestRelease } from './utils/updateCheck';
 import { notifications } from '@mantine/notifications';
 import { applyLanguage } from './i18n';
+import { ScanWarning } from './types';
 
 vi.mock('@tauri-apps/api/core', () => ({
   invoke: vi.fn(),
@@ -58,7 +59,7 @@ function renderApp() {
 }
 
 describe('App', () => {
-  let scanWarningCallback: ((event: { payload: string }) => void) | null = null;
+  let scanWarningCallback: ((event: { payload: ScanWarning }) => void) | null = null;
   let scanProgressCallback: ((event: { payload: any }) => void) | null = null;
   const mockUnlisten = vi.fn();
 
@@ -95,12 +96,6 @@ describe('App', () => {
     await waitFor(() => {
       expect(input).toHaveValue('/Users/testuser');
     });
-
-    // Test scan-warning listener execution
-    if (scanWarningCallback) {
-      scanWarningCallback({ payload: 'Permission warning on folder' });
-      expect(await screen.findByText('Scan Warning')).toBeInTheDocument();
-    }
 
     // Unmount to test event cleanup unlisten
     unmount();
@@ -769,18 +764,27 @@ describe('App', () => {
     warn.mockRestore();
   });
 
-  it('counts scan warnings in the status bar', async () => {
+  it('keeps scan warnings in the status bar, without toasts, until the next scan', async () => {
+    const show = vi.spyOn(notifications, 'show');
     renderApp();
     await waitFor(() => expect(scanWarningCallback).not.toBeNull());
-
-    expect(screen.queryByText(/^\d+ warnings?$/)).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByPlaceholderText('Select a target directory to scan...')).toHaveValue('/Users/testuser'),
+    );
 
     act(() => {
-      scanWarningCallback!({ payload: 'Permission denied: /root' });
-      scanWarningCallback!({ payload: 'Permission denied: /var' });
+      scanWarningCallback!({ payload: { kind: 'inaccessible', count: 3 } });
+      scanWarningCallback!({ payload: { kind: 'depthLimit', count: 1 } });
     });
 
-    expect(await screen.findByText('2 warnings')).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole('button', { name: '2 warnings' }));
+    expect(await screen.findByText('3 locations were inaccessible and skipped.')).toBeInTheDocument();
+    expect(show).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Run Scan' }));
+
+    await waitFor(() => expect(screen.queryByRole('button', { name: /warning/ })).not.toBeInTheDocument());
+    show.mockRestore();
   });
   describe('language', () => {
     afterEach(async () => {
@@ -890,18 +894,15 @@ describe('App', () => {
       consoleWarn.mockRestore();
     });
 
-    it('translates notifications raised after the language changed', async () => {
-      const show = vi.spyOn(notifications, 'show').mockReturnValue('id');
+    it('translates scan warnings received before the language changed', async () => {
       renderApp();
-      await chooseLanguage('Menu', 'Language', 'Español');
-      await screen.findByRole('button', { name: 'Iniciar escaneo' });
-
-      // The listener was registered before the switch, so it must read the current language when it fires
       await waitFor(() => expect(scanWarningCallback).not.toBeNull());
-      act(() => scanWarningCallback!({ payload: 'Permission denied: /root' }));
+      act(() => scanWarningCallback!({ payload: { kind: 'inaccessible', count: 2 } }));
 
-      expect(show).toHaveBeenCalledWith(expect.objectContaining({ title: 'Advertencia de escaneo' }));
-      show.mockRestore();
+      await chooseLanguage('Menu', 'Language', 'Español');
+
+      fireEvent.click(await screen.findByRole('button', { name: '1 advertencia' }));
+      expect(await screen.findByText('2 ubicaciones no eran accesibles y se omitieron.')).toBeInTheDocument();
     });
   });
   describe('update notice', () => {
@@ -978,7 +979,7 @@ describe('App', () => {
       expect(storedUpdateState().skippedVersion).toBe('0.11.0');
     });
 
-    it('keeps the indicator away while a scan is running', async () => {
+    it('keeps the indicator while a scan is running', async () => {
       storeUpdateState({ latest: RELEASE });
       let finishScan!: (payload: unknown) => void;
       vi.mocked(invoke).mockImplementation(async (cmd) => {
@@ -991,7 +992,7 @@ describe('App', () => {
 
       fireEvent.click(await screen.findByRole('button', { name: 'Run Scan' }));
       await waitFor(() => expect(invoke).toHaveBeenCalledWith('scan_directory', expect.anything()));
-      expect(screen.queryByLabelText(INDICATOR)).not.toBeInTheDocument();
+      expect(screen.getByLabelText(INDICATOR)).toBeInTheDocument();
 
       await act(async () =>
         finishScan({

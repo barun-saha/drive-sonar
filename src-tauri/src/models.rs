@@ -28,6 +28,23 @@ pub struct ArenaTree {
     pub generation: u64,
 }
 
+/// Why a finished scan may not cover everything. The frontend translates each kind.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ScanWarningKind {
+    Inaccessible,
+    OtherFilesystem,
+    DepthLimit,
+}
+
+/// Payload of the `scan-warning` event.
+#[derive(Clone, Copy, Serialize)]
+pub struct ScanWarning {
+    pub kind: ScanWarningKind,
+    /// Number of locations affected
+    pub count: usize,
+}
+
 #[derive(Serialize)]
 pub struct ExtensionStat {
     pub extension: String,

@@ -22,7 +22,16 @@ import thirdPartyNotices from '../THIRD_PARTY_NOTICES.md?raw';
 
 import '@mantine/notifications/styles.css';
 
-import { DirectoryPayload, DiskInfo, ScanProgress, KeyStats, DirNode, UiDiskNode, TrashedTotals } from './types';
+import {
+  DirectoryPayload,
+  DiskInfo,
+  ScanProgress,
+  ScanWarning,
+  KeyStats,
+  DirNode,
+  UiDiskNode,
+  TrashedTotals,
+} from './types';
 
 const NO_TRASHED: TrashedTotals = { count: 0, bytes: 0 };
 
@@ -62,7 +71,7 @@ export default function App() {
     deserialize: parseTrashedTotals,
     getInitialValueInEffect: false,
   });
-  const [warningCount, setWarningCount] = useState(0);
+  const [warnings, setWarnings] = useState<ScanWarning[]>([]);
   const [languageSetting, setLanguageSetting] = useLocalStorage<LanguageSetting>({
     key: LANGUAGE_STORAGE_KEY,
     defaultValue: 'system',
@@ -121,14 +130,8 @@ export default function App() {
     let unlistenProgress: (() => void) | null = null;
     let disposed = false;
 
-    listen<string>('scan-warning', (event) => {
-      setWarningCount((count) => count + 1);
-      notifications.show({
-        title: i18n.t('notify.scanWarning'),
-        message: event.payload,
-        color: 'yellow',
-        autoClose: 6000,
-      });
+    listen<ScanWarning>('scan-warning', (event) => {
+      setWarnings((current) => [...current, event.payload]);
     }).then((f) => {
       if (disposed) f();
       else unlistenWarning = f;
@@ -218,7 +221,7 @@ export default function App() {
       setScanPath('');
       setScanProgress(null);
       setRootStats(null);
-      setWarningCount(0);
+      setWarnings([]);
 
       try {
         const di = await invoke<DiskInfo>('get_disk_info', { path });
@@ -588,7 +591,7 @@ export default function App() {
         diskInfo={diskInfo}
         scanPath={scanPath}
         rootScanBytes={rootStats?.totalBytes ?? 0}
-        warningCount={warningCount}
+        warnings={warnings}
         update={update && { ...update, currentVersion: appVersion, onSkip: skipVersion }}
       />
     </div>

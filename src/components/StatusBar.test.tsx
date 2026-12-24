@@ -1,22 +1,29 @@
+import { ComponentProps } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, afterEach } from 'vitest';
 import { MantineProvider } from '@mantine/core';
 import { StatusBar } from './StatusBar';
 import { applyLanguage } from '../i18n';
+import { ScanWarning } from '../types';
 
 function renderWithMantine(ui: React.ReactNode) {
   return render(<MantineProvider>{ui}</MantineProvider>);
 }
 
 describe('StatusBar', () => {
-  const defaultProps = {
+  const warnings: ScanWarning[] = [
+    { kind: 'inaccessible', count: 42 },
+    { kind: 'depthLimit', count: 1 },
+  ];
+
+  const defaultProps: ComponentProps<typeof StatusBar> = {
     isScanning: false,
     scanTime: null,
     totalItems: 0,
     diskInfo: null,
     scanPath: '',
     rootScanBytes: 0,
-    warningCount: 0,
+    warnings: [],
   };
 
   const liveProgress = {
@@ -64,16 +71,16 @@ describe('StatusBar', () => {
     expect(screen.getByText(/item scanned in/)).toBeInTheDocument();
   });
 
-  it('shows the warning count with correct pluralization', () => {
-    const { rerender } = renderWithMantine(<StatusBar {...defaultProps} warningCount={1} />);
-    expect(screen.getByText('1 warning')).toBeInTheDocument();
+  it('shows the number of warnings with correct pluralization', () => {
+    const { rerender } = renderWithMantine(<StatusBar {...defaultProps} warnings={warnings.slice(0, 1)} />);
+    expect(screen.getByRole('button', { name: '1 warning' })).toBeInTheDocument();
 
     rerender(
       <MantineProvider>
-        <StatusBar {...defaultProps} warningCount={3} />
+        <StatusBar {...defaultProps} warnings={warnings} />
       </MantineProvider>,
     );
-    expect(screen.getByText('3 warnings')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '2 warnings' })).toBeInTheDocument();
   });
 
   it('shows system allocation notice for volume root scan with large unaccounted gap', () => {
@@ -164,7 +171,7 @@ describe('StatusBar', () => {
 
     it('is shown next to scan results and warnings', () => {
       renderWithMantine(
-        <StatusBar {...defaultProps} scanTime={1500} totalItems={5} warningCount={2} update={update} />,
+        <StatusBar {...defaultProps} scanTime={1500} totalItems={5} warnings={warnings} update={update} />,
       );
 
       expect(screen.getByText(/items scanned in/)).toBeInTheDocument();
@@ -172,10 +179,10 @@ describe('StatusBar', () => {
       expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toBeInTheDocument();
     });
 
-    it('waits while a scan is running', () => {
+    it('stays while a scan is running', () => {
       renderWithMantine(<StatusBar {...defaultProps} isScanning={true} scanProgress={liveProgress} update={update} />);
 
-      expect(screen.queryByRole('button', { name: /Update available/ })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toBeInTheDocument();
     });
 
     it('is absent when there is no newer release', () => {

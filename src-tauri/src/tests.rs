@@ -1448,3 +1448,49 @@ fn test_move_to_trash_rejects_invalid_removed_and_protected_nodes() {
         .starts_with("Refusing to delete protected path"));
     assert!(!app.state::<AppState>().arena.read().unwrap().nodes[0].is_tombstoned);
 }
+
+// The mock runtime is not available on Windows (see Cargo.toml).
+#[cfg(not(windows))]
+#[test]
+fn test_scan_directory_emits_structured_warnings() {
+    use tauri::{Listener, Manager};
+
+    let dir = tempdir().unwrap();
+    let mut deepest = dir.path().to_path_buf();
+    for _ in 0..258 {
+        deepest.push("d");
+    }
+    fs::create_dir_all(&deepest).unwrap();
+
+    let app = tauri::test::mock_app();
+    app.manage(AppState::default());
+    let warnings = std::sync::Arc::new(Mutex::new(Vec::new()));
+    let received = warnings.clone();
+    app.listen("scan-warning", move |event| {
+        received.lock().unwrap().push(event.payload().to_string());
+    });
+
+    tauri::async_runtime::block_on(crate::commands::scan::scan_directory(
+        app.handle().clone(),
+        dir.path().to_string_lossy().into_owned(),
+        app.state(),
+    ))
+    .unwrap();
+
+    // Only the warnings that apply are sent
+    assert_eq!(
+        *warnings.lock().unwrap(),
+        [r#"{"kind":"depthLimit","count":1}"#]
+    );
+}
+
+#[test]
+fn test_scan_warning_kind_names_match_the_frontend() {
+    let name = |kind| serde_json::to_string(&kind).unwrap();
+    assert_eq!(name(ScanWarningKind::Inaccessible), r#""inaccessible""#);
+    assert_eq!(
+        name(ScanWarningKind::OtherFilesystem),
+        r#""otherFilesystem""#
+    );
+    assert_eq!(name(ScanWarningKind::DepthLimit), r#""depthLimit""#);
+}
