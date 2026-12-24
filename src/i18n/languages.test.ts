@@ -21,6 +21,7 @@ describe('resolveSystemLanguage', () => {
   it('matches the base language of a regional locale', () => {
     expect(resolveSystemLanguage(['bn-IN'])).toBe('bn');
     expect(resolveSystemLanguage(['de-AT'])).toBe('de');
+    expect(resolveSystemLanguage(['uk-UA'])).toBe('uk');
     expect(resolveSystemLanguage(['ES'])).toBe('es');
   });
 
