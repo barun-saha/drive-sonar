@@ -179,10 +179,10 @@ describe('StatusBar', () => {
       expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toBeInTheDocument();
     });
 
-    it('waits while a scan is running', () => {
+    it('stays while a scan is running', () => {
       renderWithMantine(<StatusBar {...defaultProps} isScanning={true} scanProgress={liveProgress} update={update} />);
 
-      expect(screen.queryByRole('button', { name: /Update available/ })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Update available: v0.11.0' })).toBeInTheDocument();
     });
 
     it('is absent when there is no newer release', () => {

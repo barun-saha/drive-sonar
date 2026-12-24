@@ -104,8 +104,8 @@ export function StatusBar({
             </Text>
           )}
           {warnings.length > 0 && <ScanWarnings warnings={warnings} />}
-          {/* Never while scanning: the notice waits until the app is idle */}
-          {update && !isScanning && (
+          {/* Stays during scans: only the check for a release waits until the app is idle */}
+          {update && (
             <>
               <Divider orientation="vertical" my={3} />
               <UpdateIndicator {...update} />

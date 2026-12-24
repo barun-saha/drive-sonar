@@ -979,7 +979,7 @@ describe('App', () => {
       expect(storedUpdateState().skippedVersion).toBe('0.11.0');
     });
 
-    it('keeps the indicator away while a scan is running', async () => {
+    it('keeps the indicator while a scan is running', async () => {
       storeUpdateState({ latest: RELEASE });
       let finishScan!: (payload: unknown) => void;
       vi.mocked(invoke).mockImplementation(async (cmd) => {
@@ -992,7 +992,7 @@ describe('App', () => {
 
       fireEvent.click(await screen.findByRole('button', { name: 'Run Scan' }));
       await waitFor(() => expect(invoke).toHaveBeenCalledWith('scan_directory', expect.anything()));
-      expect(screen.queryByLabelText(INDICATOR)).not.toBeInTheDocument();
+      expect(screen.getByLabelText(INDICATOR)).toBeInTheDocument();
 
       await act(async () =>
         finishScan({
