@@ -35,6 +35,15 @@
     "warnings_one": "{{n}} warning",
     "warnings_other": "{{n}} warnings"
   },
+  "warnings": {
+    "title": "Scan warnings",
+    "inaccessible_one": "{{n}} location was inaccessible and skipped.",
+    "inaccessible_other": "{{n}} locations were inaccessible and skipped.",
+    "otherFilesystem_one": "{{n}} location on another file system was skipped on purpose.",
+    "otherFilesystem_other": "{{n}} locations on other file systems were skipped on purpose.",
+    "depthLimit_one": "{{n}} path exceeded the maximum scan depth (256).",
+    "depthLimit_other": "{{n}} paths exceeded the maximum scan depth (256)."
+  },
   "menu": {
     "label": "Menu",
     "application": "Application",
@@ -78,7 +87,6 @@
     "lastChecked": "Last checked: {{date}}"
   },
   "notify": {
-    "scanWarning": "Scan Warning",
     "error": "Error",
     "pickerFailed": "Could not open directory picker: {{error}}",
     "scanFailed": "Scan Failed",

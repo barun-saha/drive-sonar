@@ -2,9 +2,10 @@ import { useMemo } from 'react';
 import { Divider, Group, Text } from '@mantine/core';
 import { Trans, useTranslation } from 'react-i18next';
 
-import { DiskInfo, ScanProgress } from '../types';
+import { DiskInfo, ScanProgress, ScanWarning } from '../types';
 import { formatBytes } from '../utils/format';
 import { formatDecimal, formatNumber } from '../i18n';
+import { ScanWarnings } from './ScanWarnings';
 import { UpdateIndicator } from './UpdateIndicator';
 
 interface StatusBarProps {
@@ -15,7 +16,7 @@ interface StatusBarProps {
   diskInfo: DiskInfo | null;
   scanPath: string;
   rootScanBytes: number;
-  warningCount: number;
+  warnings: ScanWarning[];
   /** A newer release, if one was found and not skipped */
   update?: UpdateNotice | null;
 }
@@ -35,7 +36,7 @@ export function StatusBar({
   diskInfo,
   scanPath,
   rootScanBytes,
-  warningCount,
+  warnings,
   update,
 }: StatusBarProps) {
   const { t } = useTranslation();
@@ -102,11 +103,7 @@ export function StatusBar({
               />
             </Text>
           )}
-          {warningCount > 0 && (
-            <Text size="xs" c="var(--status-warning)" style={{ whiteSpace: 'nowrap' }}>
-              {t('status.warnings', { count: warningCount, n: formatNumber(warningCount) })}
-            </Text>
-          )}
+          {warnings.length > 0 && <ScanWarnings warnings={warnings} />}
           {/* Never while scanning: the notice waits until the app is idle */}
           {update && !isScanning && (
             <>

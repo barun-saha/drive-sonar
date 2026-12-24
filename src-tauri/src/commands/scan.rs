@@ -3,9 +3,11 @@
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering as AtomicOrdering};
 use std::sync::{mpsc, Arc, Mutex};
-use tauri::{Emitter, State};
+use tauri::{Emitter, Runtime, State};
 
-use crate::models::{AppState, DirectoryPayload, DiskNode, HardlinkIds, ScanProgress};
+use crate::models::{
+    AppState, DirectoryPayload, DiskNode, HardlinkIds, ScanProgress, ScanWarning, ScanWarningKind,
+};
 use crate::scanner::{get_dev, init_rayon_thread_pool, scan_dir_parallel};
 use crate::tree::{aggregate_node, build_directory_payload};
 
@@ -17,8 +19,8 @@ const INITIAL_ARENA_CAPACITY: usize = 1 << 16; // 65,536 nodes
 
 /// Tauri command to initiate a parallel directory scan and construct the root payload.
 #[tauri::command]
-pub async fn scan_directory(
-    app: tauri::AppHandle,
+pub async fn scan_directory<R: Runtime>(
+    app: tauri::AppHandle<R>,
     target_path: String,
     state: State<'_, AppState>,
 ) -> Result<DirectoryPayload, String> {
@@ -189,32 +191,15 @@ pub async fn scan_directory(
                 build_directory_payload(&state_arena.nodes, 0)?
             };
 
-            let skipped = skipped_count.load(AtomicOrdering::Relaxed);
-            if skipped > 0 {
-                let _ = app.emit(
-                    "scan-warning",
-                    format!("{} location(s) were inaccessible and skipped.", skipped),
-                );
-            }
-            let filesystem_skipped = filesystem_skipped_count.load(AtomicOrdering::Relaxed);
-            if filesystem_skipped > 0 {
-                let _ = app.emit(
-                    "scan-warning",
-                    format!(
-                        "{} location(s) on other filesystems were intentionally skipped.",
-                        filesystem_skipped
-                    ),
-                );
-            }
-            let depth_exceeded = depth_exceeded_count.load(AtomicOrdering::Relaxed);
-            if depth_exceeded > 0 {
-                let _ = app.emit(
-                    "scan-warning",
-                    format!(
-                        "{} path(s) exceeded maximum scan depth limit (256).",
-                        depth_exceeded
-                    ),
-                );
+            for (kind, counter) in [
+                (ScanWarningKind::Inaccessible, &skipped_count),
+                (ScanWarningKind::OtherFilesystem, &filesystem_skipped_count),
+                (ScanWarningKind::DepthLimit, &depth_exceeded_count),
+            ] {
+                let count = counter.load(AtomicOrdering::Relaxed);
+                if count > 0 {
+                    let _ = app.emit("scan-warning", ScanWarning { kind, count });
+                }
             }
 
             Ok(payload)

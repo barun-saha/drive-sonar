@@ -54,6 +54,13 @@ export interface ScanProgress {
   elapsed_secs: number;
 }
 
+/** Payload of the `scan-warning` event: why a finished scan may not cover everything */
+export interface ScanWarning {
+  kind: 'inaccessible' | 'otherFilesystem' | 'depthLimit';
+  /** Number of locations affected */
+  count: number;
+}
+
 export interface TrashedTotals {
   count: number;
   bytes: number;

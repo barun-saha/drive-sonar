@@ -41,6 +41,18 @@
     "warnings_many": "{{n}} advertencias",
     "warnings_other": "{{n}} advertencias"
   },
+  "warnings": {
+    "title": "Advertencias del escaneo",
+    "inaccessible_one": "{{n}} ubicación no era accesible y se omitió.",
+    "inaccessible_many": "{{n}} ubicaciones no eran accesibles y se omitieron.",
+    "inaccessible_other": "{{n}} ubicaciones no eran accesibles y se omitieron.",
+    "otherFilesystem_one": "{{n}} ubicación de otro sistema de archivos se omitió a propósito.",
+    "otherFilesystem_many": "{{n}} ubicaciones de otros sistemas de archivos se omitieron a propósito.",
+    "otherFilesystem_other": "{{n}} ubicaciones de otros sistemas de archivos se omitieron a propósito.",
+    "depthLimit_one": "{{n}} ruta superó la profundidad máxima de escaneo (256).",
+    "depthLimit_many": "{{n}} rutas superaron la profundidad máxima de escaneo (256).",
+    "depthLimit_other": "{{n}} rutas superaron la profundidad máxima de escaneo (256)."
+  },
   "menu": {
     "label": "Menú",
     "application": "Aplicación",
@@ -84,7 +96,6 @@
     "lastChecked": "Última comprobación: {{date}}"
   },
   "notify": {
-    "scanWarning": "Advertencia de escaneo",
     "error": "Error",
     "pickerFailed": "No se pudo abrir el selector de directorios: {{error}}",
     "scanFailed": "Error en el escaneo",
