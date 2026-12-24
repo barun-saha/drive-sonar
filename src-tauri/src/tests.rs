@@ -609,7 +609,7 @@ fn test_scan_dir_parallel() {
         get_dev(root_path),
         &filter2,
     );
-    assert!(res_cancelled.is_err());
+    assert_eq!(res_cancelled.unwrap_err(), crate::scanner::SCAN_CANCELLED);
 
     // Test depth limit
     let depth_exceeded_count2 = AtomicUsize::new(0);

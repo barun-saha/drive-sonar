@@ -99,6 +99,7 @@
     "error": "Error",
     "pickerFailed": "No se pudo abrir el selector de directorios: {{error}}",
     "scanFailed": "Error en el escaneo",
+    "scanCancelled": "Se canceló el escaneo",
     "navigationFailed": "Error de navegación",
     "noDataTitle": "No hay datos para exportar",
     "noDataMessage": "Ejecuta un escaneo antes de guardar un informe.",

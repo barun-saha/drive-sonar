@@ -90,6 +90,7 @@
     "error": "Error",
     "pickerFailed": "Could not open directory picker: {{error}}",
     "scanFailed": "Scan Failed",
+    "scanCancelled": "Scan was cancelled",
     "navigationFailed": "Navigation Failed",
     "noDataTitle": "No Data to Export",
     "noDataMessage": "Please run a scan before saving a report.",

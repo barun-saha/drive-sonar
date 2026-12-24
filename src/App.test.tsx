@@ -11,7 +11,7 @@ import { open as openDialog } from '@tauri-apps/plugin-dialog';
 import { saveReportToTextFile } from './utils/exportReport';
 import { UPDATE_STORAGE_KEY, fetchLatestRelease } from './utils/updateCheck';
 import { notifications } from '@mantine/notifications';
-import { applyLanguage } from './i18n';
+import i18n, { applyLanguage } from './i18n';
 import { ScanWarning } from './types';
 
 vi.mock('@tauri-apps/api/core', () => ({
@@ -446,6 +446,25 @@ describe('App', () => {
     });
 
     consoleWarn.mockRestore();
+  });
+
+  it('shows the cancelled scan message from the locale strings', async () => {
+    const show = vi.spyOn(notifications, 'show').mockReturnValue('id');
+    vi.mocked(invoke).mockImplementation((cmd) =>
+      cmd === 'scan_directory' ? Promise.reject('scan-cancelled') : Promise.resolve(null),
+    );
+
+    renderApp();
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText('Select a target directory to scan...')).toHaveValue('/Users/testuser');
+    });
+    const translate = vi.spyOn(i18n, 't');
+    fireEvent.click(screen.getByRole('button', { name: 'Run Scan' }));
+
+    await waitFor(() => expect(show).toHaveBeenCalledWith({ message: 'Scan was cancelled' }));
+    expect(translate).toHaveBeenCalledWith('notify.scanCancelled');
+    show.mockRestore();
+    translate.mockRestore();
   });
 
   it('opens Help modal and About modal from application menu', async () => {

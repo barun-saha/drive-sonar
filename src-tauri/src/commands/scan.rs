@@ -8,7 +8,7 @@ use tauri::{Emitter, Runtime, State};
 use crate::models::{
     AppState, DirectoryPayload, DiskNode, HardlinkIds, ScanProgress, ScanWarning, ScanWarningKind,
 };
-use crate::scanner::{get_dev, init_rayon_thread_pool, scan_dir_parallel};
+use crate::scanner::{get_dev, init_rayon_thread_pool, scan_dir_parallel, SCAN_CANCELLED};
 use crate::tree::{aggregate_node, build_directory_payload};
 
 // Initial capacity for the shared arena backing vector. Reserving a generous
@@ -178,10 +178,12 @@ pub async fn scan_directory<R: Runtime>(
                     .cancel_flag
                     .lock()
                     .map_err(|_| "Failed to lock scan state")?;
-                if state.scan_generation.load(AtomicOrdering::SeqCst) != scan_generation
-                    || scan_cancel_flag.load(AtomicOrdering::Relaxed)
-                {
+                if state.scan_generation.load(AtomicOrdering::SeqCst) != scan_generation {
                     return Err("Scan was superseded by a newer request".into());
+                }
+                // Cancelled after the walk finished but before its result was stored
+                if scan_cancel_flag.load(AtomicOrdering::Relaxed) {
+                    return Err(SCAN_CANCELLED.into());
                 }
 
                 let mut state_arena = state.arena.write().map_err(|_| "Failed to lock state")?;
