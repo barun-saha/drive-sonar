@@ -391,6 +391,16 @@ describe('ItemList', () => {
     }
   });
 
+  it('marks the share bar so that a narrow list can hide it (App.css)', () => {
+    const { container } = renderWithMantine(
+      <ItemList payload={mockPayload} onNavigate={vi.fn()} onRefresh={vi.fn()} />,
+    );
+
+    const rows = container.querySelectorAll('.item-row');
+    expect(rows).toHaveLength(2);
+    rows.forEach((row) => expect(row.querySelector('.row-bar .mantine-Progress-root')).not.toBeNull());
+  });
+
   describe('virtualization viewport', () => {
     const manyItems: DirectoryPayload = {
       ...mockPayload,

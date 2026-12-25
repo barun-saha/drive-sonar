@@ -322,7 +322,7 @@ export function ItemList({ payload, onNavigate, onRefresh, onItemTrashed }: Item
                     </ActionIcon>
                   </div>
 
-                  <div style={{ flex: 1, padding: '0 16px', minWidth: '80px' }}>
+                  <div className="row-bar" style={{ flex: 1, padding: '0 16px', minWidth: '80px' }}>
                     <Progress.Root size="md" style={{ borderRadius: '4px' }}>
                       <Progress.Section value={itemPercentage} color={itemColor} />
                     </Progress.Root>

@@ -216,3 +216,12 @@ html[lang='hi'] {
     animation: none;
   }
 }
+
+/* Narrow list: drop the share bar (the percentage stays) so file names keep their room.
+   A media query, unlike a container query, also works in older webviews. The list is half of a side-by-side
+   workspace, so up to a 1080px window its rows are at most 480px wide. */
+@media (min-width: 48em) and (max-width: 1080px) {
+  .item-row .row-bar {
+    display: none;
+  }
+}
