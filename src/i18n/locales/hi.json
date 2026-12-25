@@ -71,7 +71,7 @@
     "starButton": "GitHub पर स्टार करें",
     "lifetime": "अब तक कुल: {{size}} ट्रैश में भेजा गया (केवल इस डिवाइस पर सहेजा गया)",
     "reset": "रीसेट",
-    "fonts": "शामिल फ़ॉन्ट: Inter, JetBrains Mono और Noto Sans (बंगाली, देवनागरी), SIL Open Font License 1.1 के अंतर्गत।",
+    "fonts": "शामिल फ़ॉन्ट: Inter, JetBrains Mono और Noto Sans (बंगाली, देवनागरी, कन्नड़, तमिल), SIL Open Font License 1.1 के अंतर्गत।",
     "notices": "तृतीय-पक्ष सूचनाएँ",
     "showLicense": "लाइसेंस दिखाएँ",
     "hideLicense": "लाइसेंस छिपाएँ"

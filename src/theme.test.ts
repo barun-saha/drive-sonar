@@ -58,6 +58,11 @@ describe('theme', () => {
     expect(contrast(theme.colors!.brand![6], '#ffffff')).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(['Bengali', 'Devanagari', 'Kannada', 'Tamil'])('includes the %s font in both font stacks', (script) => {
+    expect(theme.fontFamily).toContain(`'Noto Sans ${script} Adjusted'`);
+    expect(theme.fontFamilyMonospace).toContain(`'Noto Sans ${script} Adjusted'`);
+  });
+
   it('lists the bundled fonts first, with system fonts as fallback', () => {
     expect(theme.fontFamily).toMatch(/^'Inter Variable', .*system-ui/);
     expect(theme.fontFamilyMonospace).toMatch(/^'JetBrains Mono Variable', .*monospace$/);

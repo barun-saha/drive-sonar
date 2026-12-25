@@ -71,7 +71,7 @@
     "starButton": "Auf GitHub mit Stern markieren",
     "lifetime": "Insgesamt: {{size}} in den Papierkorb verschoben (nur auf diesem Gerät gespeichert)",
     "reset": "Zurücksetzen",
-    "fonts": "Enthaltene Schriften: Inter, JetBrains Mono und Noto Sans (Bengalisch, Devanagari), lizenziert unter der SIL Open Font License 1.1.",
+    "fonts": "Enthaltene Schriften: Inter, JetBrains Mono und Noto Sans (Bengalisch, Devanagari, Kannada, Tamil), lizenziert unter der SIL Open Font License 1.1.",
     "notices": "Hinweise zu Drittanbieter-Software",
     "showLicense": "Lizenztext anzeigen",
     "hideLicense": "Lizenztext ausblenden"

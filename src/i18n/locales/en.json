@@ -71,7 +71,7 @@
     "starButton": "Star on GitHub",
     "lifetime": "Lifetime: {{size}} moved to Trash (stored on this device only)",
     "reset": "Reset",
-    "fonts": "Bundled fonts: Inter, JetBrains Mono and Noto Sans (Bengali, Devanagari), licensed under the SIL Open Font License 1.1.",
+    "fonts": "Bundled fonts: Inter, JetBrains Mono and Noto Sans (Bengali, Devanagari, Kannada, Tamil), licensed under the SIL Open Font License 1.1.",
     "notices": "Third-party notices",
     "showLicense": "Show license text",
     "hideLicense": "Hide license text"
