@@ -23,6 +23,8 @@ describe('resolveSystemLanguage', () => {
     expect(resolveSystemLanguage(['de-AT'])).toBe('de');
     expect(resolveSystemLanguage(['uk-UA'])).toBe('uk');
     expect(resolveSystemLanguage(['ES'])).toBe('es');
+    expect(resolveSystemLanguage(['kn-IN'])).toBe('kn');
+    expect(resolveSystemLanguage(['ta-LK'])).toBe('ta');
   });
 
   it('uses the first supported language in the preference list', () => {

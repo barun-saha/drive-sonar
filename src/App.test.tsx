@@ -827,6 +827,19 @@ describe('App', () => {
       expect(JSON.parse(localStorage.getItem('drive-sonar-language')!)).toBe('bn');
     });
 
+    it.each([
+      ['ಕನ್ನಡ', 'kn', 'ಸ್ಕ್ಯಾನ್ ಪ್ರಾರಂಭಿಸಿ'],
+      ['தமிழ்', 'ta', 'ஸ்கேன் தொடங்கு'],
+    ])('switches to %s from the menu', async (name, code, runScan) => {
+      renderApp();
+
+      await chooseLanguage('Menu', 'Language', name);
+
+      expect(await screen.findByRole('button', { name: runScan })).toBeInTheDocument();
+      expect(document.documentElement.lang).toBe(code);
+      expect(JSON.parse(localStorage.getItem('drive-sonar-language')!)).toBe(code);
+    });
+
     it('lets the user go back to the system language', async () => {
       localStorage.setItem('drive-sonar-language', JSON.stringify('de'));
       await applyLanguage('de');

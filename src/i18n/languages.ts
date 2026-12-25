@@ -3,6 +3,8 @@ export const LANGUAGES = [
   { code: 'en', name: 'English' },
   { code: 'bn', name: 'বাংলা' },
   { code: 'hi', name: 'हिन्दी' },
+  { code: 'kn', name: 'ಕನ್ನಡ' },
+  { code: 'ta', name: 'தமிழ்' },
   { code: 'es', name: 'Español' },
   { code: 'de', name: 'Deutsch' },
   { code: 'uk', name: 'Українська' },

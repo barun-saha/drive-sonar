@@ -21,6 +21,8 @@ describe('applyLanguage', () => {
 
   it.each([
     ['hi', 'स्कैन शुरू करें'],
+    ['kn', 'ಸ್ಕ್ಯಾನ್ ಪ್ರಾರಂಭಿಸಿ'],
+    ['ta', 'ஸ்கேன் தொடங்கு'],
     ['es', 'Iniciar escaneo'],
     ['de', 'Scan starten'],
     ['uk', 'Почати сканування'],

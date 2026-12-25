@@ -71,7 +71,7 @@
     "starButton": "GitHub-এ স্টার দিন",
     "lifetime": "সর্বমোট: {{size}} ট্র্যাশে সরানো হয়েছে (শুধু এই ডিভাইসে সংরক্ষিত)",
     "reset": "রিসেট",
-    "fonts": "অন্তর্ভুক্ত ফন্ট: Inter, JetBrains Mono এবং Noto Sans (বাংলা, দেবনাগরী), SIL Open Font License 1.1 লাইসেন্সের অধীনে।",
+    "fonts": "অন্তর্ভুক্ত ফন্ট: Inter, JetBrains Mono এবং Noto Sans (বাংলা, দেবনাগরী, কন্নড়, তামিল), SIL Open Font License 1.1 লাইসেন্সের অধীনে।",
     "notices": "তৃতীয় পক্ষের বিজ্ঞপ্তি",
     "showLicense": "লাইসেন্স দেখান",
     "hideLicense": "লাইসেন্স লুকান"

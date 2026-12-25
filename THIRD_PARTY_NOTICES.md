@@ -3,14 +3,18 @@
 ## Bundled fonts
 
 Drive Sonar bundles the Latin and Cyrillic subsets of Inter and JetBrains Mono, installed from the
-`@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` npm packages. The Bengali and Devanagari
-fonts used for the Bengali and Hindi translations come from the `@fontsource-variable/noto-sans-bengali` and
-`@fontsource-variable/noto-sans-devanagari` packages and are loaded only when one of those languages is selected.
+`@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` npm packages. The Bengali, Devanagari,
+Kannada, and Tamil fonts used for the Bengali, Hindi, Kannada, and Tamil translations come from the
+`@fontsource-variable/noto-sans-bengali`, `@fontsource-variable/noto-sans-devanagari`,
+`@fontsource-variable/noto-sans-kannada`, and `@fontsource-variable/noto-sans-tamil` packages, and each is loaded only
+when its language is selected.
 
 - **Inter**: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 - **JetBrains Mono**: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 - **Noto Sans Bengali**: Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 - **Noto Sans Devanagari**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+- **Noto Sans Kannada**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+- **Noto Sans Tamil**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
 
 All are licensed under the SIL Open Font License, Version 1.1, reproduced below.
 

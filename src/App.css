@@ -55,7 +55,9 @@ body {
 /* Indic scripts have tall matras and stacked conjuncts that clip or crowd at Latin line heights.
    Mantine's Text reads these variables, so they cover both body text and sized text. */
 html[lang='bn'],
-html[lang='hi'] {
+html[lang='hi'],
+html[lang='kn'],
+html[lang='ta'] {
   --mantine-line-height: 1.75;
   --mantine-line-height-xs: 1.7;
   --mantine-line-height-sm: 1.7;

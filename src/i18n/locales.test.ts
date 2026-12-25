@@ -50,8 +50,10 @@ describe('locale files', () => {
     });
 
     it('uses Latin digits only, since numbers stay Latin in every language', () => {
-      // Bengali (U+09E6-09EF) and Devanagari (U+0966-096F) digits, which number formatting cannot convert
-      const nonLatin = Object.entries(strings).filter(([, value]) => /[\u09E6-\u09EF\u0966-\u096F]/.test(value));
+      // Bengali (U+09E6-09EF), Devanagari (U+0966-096F), Kannada (U+0CE6-0CEF), and Tamil (U+0BE6-0BEF) digits, which number formatting cannot convert
+      const nonLatin = Object.entries(strings).filter(([, value]) =>
+        /[\u09E6-\u09EF\u0966-\u096F\u0CE6-\u0CEF\u0BE6-\u0BEF]/.test(value),
+      );
       expect(nonLatin, path).toEqual([]);
     });
 

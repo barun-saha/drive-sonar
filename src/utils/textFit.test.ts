@@ -130,6 +130,8 @@ describe('splitGraphemesFallback', () => {
     ['Bengali vowel signs and anusvara', 'বাংলা', ['বাং', 'লা']],
     ['a Bengali conjunct', 'ক্ষ', ['ক্ষ']],
     ['Hindi conjuncts', 'क्षत्रिय', ['क्ष', 'त्रि', 'य']],
+    ['Kannada vowel signs and anusvara', 'ಕಂಪ್ಯೂಟರ್', ['ಕಂ', 'ಪ್', 'ಯೂ', 'ಟ', 'ರ್']],
+    ['Tamil vowel signs and pulli', 'தமிழ்', ['த', 'மி', 'ழ்']],
     ['a Hindi half form with a joiner', DEVANAGARI_HALF_FORM, [DEVANAGARI_HALF_FORM]],
     ['Hangul jamo', HANGUL_JAMO, [HANGUL_JAMO]],
     ['precomposed Hangul', '한글', ['한', '글']],
@@ -149,6 +151,8 @@ describe('splitGraphemesFallback', () => {
       KEYCAP_1,
       'বাংলা সাহিত্য',
       'क्षत्रिय ज्ञान',
+      'ಕನ್ನಡ ಕಂಪ್ಯೂಟರ್',
+      'தமிழ் கோப்பு',
       HANGUL_JAMO,
     ];
     for (const text of texts) {
@@ -205,6 +209,8 @@ describe('splitGraphemes', () => {
       ['Bengali conjuncts', 'বাংলা সাহিত্যের ইতিহাস ক্ষ জ্ঞ'],
       ['Hindi conjuncts', 'क्षत्रिय ज्ञानवर्धक पुस्तकें'],
       ['Hindi half forms', `${DEVANAGARI_HALF_FORM}${DEVANAGARI_HALF_FORM}${DEVANAGARI_HALF_FORM}abc`],
+      ['Kannada vowel signs and viramas', 'ಕನ್ನಡ ಕಂಪ್ಯೂಟರ್ ಕಡತಗಳು'],
+      ['Tamil vowel signs and pulli', 'தமிழ் கோப்புறைகள்'],
       ['emoji with joiners and skin tones', `${FAMILY}${THUMB_SKIN_TONE}${FAMILY}${WOMAN_HEALTH_WORKER}abc`],
       ['flags', `${FLAG_IN}${FLAG_DE}${FLAG_ENGLAND}abc`],
       ['decomposed Hangul', `${HANGUL_JAMO}${HANGUL_JAMO}${HANGUL_JAMO}abc`],

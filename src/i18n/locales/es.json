@@ -80,7 +80,7 @@
     "starButton": "Dar una estrella en GitHub",
     "lifetime": "Total acumulado: {{size}} movidos a la Papelera (guardado solo en este dispositivo)",
     "reset": "Restablecer",
-    "fonts": "Fuentes incluidas: Inter, JetBrains Mono y Noto Sans (bengalí, devanagari), con licencia SIL Open Font License 1.1.",
+    "fonts": "Fuentes incluidas: Inter, JetBrains Mono y Noto Sans (bengalí, devanagari, canarés, tamil), con licencia SIL Open Font License 1.1.",
     "notices": "Avisos de terceros",
     "showLicense": "Mostrar texto de la licencia",
     "hideLicense": "Ocultar texto de la licencia"
