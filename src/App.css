@@ -216,3 +216,14 @@ html[lang='hi'] {
     animation: none;
   }
 }
+
+/* Narrow list: drop the share bar (the percentage stays) so file names keep their room */
+.item-list {
+  container-type: inline-size;
+}
+
+@container (max-width: 480px) {
+  .item-row .row-bar {
+    display: none;
+  }
+}
