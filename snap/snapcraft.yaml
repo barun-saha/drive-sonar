@@ -30,7 +30,7 @@ apps:
     command: usr/bin/drivesonar
     desktop: "usr/share/applications/Drive Sonar.desktop"
     extensions: [gnome]
-    plugs: [home, removable-media]
+    plugs: [home, removable-media, network]
 
 platforms:
   amd64:
