@@ -3,7 +3,18 @@ import { ActionIcon, Anchor, Button, Checkbox, Code, Collapse, Group, Stack, Tex
 import { useMantineColorScheme, useComputedColorScheme } from '@mantine/core';
 import { useDisclosure, useLocalStorage } from '@mantine/hooks';
 import { Notifications, notifications } from '@mantine/notifications';
-import { Menu as MenuIcon, HelpCircle, Info, Sun, Moon, Save, Star, Languages, Check } from 'lucide-react';
+import {
+  Menu as MenuIcon,
+  HelpCircle,
+  Info,
+  Sun,
+  Moon,
+  Save,
+  Star,
+  Languages,
+  Check,
+  ExternalLink,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { invoke } from '@tauri-apps/api/core';
 import { homeDir } from '@tauri-apps/api/path';
@@ -446,6 +457,7 @@ export default function App() {
               </Text>
               <Group gap="xs">
                 <Text size="sm">{t('about.supportSuggested')}</Text>
+                <ExternalLink size={14} color="var(--mantine-color-dimmed)" aria-hidden />
                 {SUPPORT_LINKS.map(({ amount, url }) => (
                   <Button
                     key={amount}
@@ -453,8 +465,8 @@ export default function App() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="light"
-                    size="compact-sm"
+                    variant="outline"
+                    size="xs"
                   >
                     ₹{amount}
                   </Button>
