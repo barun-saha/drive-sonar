@@ -9,6 +9,7 @@ import { getVersion } from '@tauri-apps/api/app';
 import { listen } from '@tauri-apps/api/event';
 import { open as openDialog } from '@tauri-apps/plugin-dialog';
 import { saveReportToTextFile } from './utils/exportReport';
+import { SUPPORT_LINKS } from './utils/supportLinks';
 import { UPDATE_STORAGE_KEY, fetchLatestRelease } from './utils/updateCheck';
 import { notifications } from '@mantine/notifications';
 import i18n, { applyLanguage } from './i18n';
@@ -712,6 +713,18 @@ describe('App', () => {
     expect(await screen.findByRole('button', { name: 'Run Scan' })).toBeInTheDocument();
     expect(screen.queryByText('This session')).not.toBeInTheDocument();
     expect(screen.queryByText(/Lifetime: 12 items/)).not.toBeInTheDocument();
+  });
+
+  it('offers the voluntary support links, with their terms, in the About dialog', async () => {
+    renderApp();
+    fireEvent.click(screen.getByLabelText('Menu'));
+    fireEvent.click(await screen.findByText('About Drive Sonar'));
+
+    expect(await screen.findByText(/payments from India only/)).toBeInTheDocument();
+    expect(screen.getByText(/non-refundable/)).toBeInTheDocument();
+    for (const { amount, url } of SUPPORT_LINKS) {
+      expect(screen.getByRole('link', { name: `₹${amount}` })).toHaveAttribute('href', url);
+    }
   });
 
   it('resets the lifetime trashed total from the About dialog', async () => {

@@ -74,7 +74,10 @@
     "fonts": "Enthaltene Schriften: Inter, JetBrains Mono und Noto Sans (Bengalisch, Devanagari, Kannada, Tamil), lizenziert unter der SIL Open Font License 1.1.",
     "notices": "Hinweise zu Drittanbieter-Software",
     "showLicense": "Lizenztext anzeigen",
-    "hideLicense": "Lizenztext ausblenden"
+    "hideLicense": "Lizenztext ausblenden",
+    "supportPrompt": "Du wohnst in Indien? Wenn dir Drive Sonar geholfen hat, kannst du das Projekt mit einem Trinkgeld unterstützen (Zahlungen nur aus Indien).",
+    "supportSuggested": "Vorschläge:",
+    "supportTerms": "Die Unterstützung ist freiwillig, kein Kauf eines Produkts oder einer Dienstleistung und nicht erstattungsfähig."
   },
   "update": {
     "indicator": "Update verfügbar: v{{version}}",
