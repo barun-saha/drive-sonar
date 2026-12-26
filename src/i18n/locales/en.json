@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "About Drive Sonar",
-    "description": "A fast, lightweight disk space explorer powered by Rust and Tauri. Apache-2.0 licensed.",
+    "description": "A fast, lightweight disk space explorer powered by Rust and Tauri.",
     "license": "Licensed under Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Website:",
@@ -74,7 +74,10 @@
     "fonts": "Bundled fonts: Inter, JetBrains Mono and Noto Sans (Bengali, Devanagari, Kannada, Tamil), licensed under the SIL Open Font License 1.1.",
     "notices": "Third-party notices",
     "showLicense": "Show license text",
-    "hideLicense": "Hide license text"
+    "hideLicense": "Hide license text",
+    "supportPrompt": "From India? If Drive Sonar helped you, you can support it with a tip (payments from India only).",
+    "supportSuggested": "Suggested amounts:",
+    "supportTerms": "Support is voluntary, buys no product or service, and is non-refundable."
   },
   "update": {
     "indicator": "Update available: v{{version}}",

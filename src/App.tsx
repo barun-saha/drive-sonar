@@ -14,6 +14,7 @@ import { Toolbar } from './components/Toolbar';
 import { Workspace } from './components/Workspace';
 import { StatusBar } from './components/StatusBar';
 import { useUpdateCheck } from './hooks/useUpdateCheck';
+import { SUPPORT_LINKS } from './utils/supportLinks';
 import { saveReportToTextFile } from './utils/exportReport';
 import { formatBytes } from './utils/format';
 import i18n, { applyLanguage, formatDate } from './i18n';
@@ -395,7 +396,7 @@ export default function App() {
         </Modal.Content>
       </Modal.Root>
 
-      <Modal.Root opened={aboutOpened} onClose={closeAbout} centered radius="md">
+      <Modal.Root opened={aboutOpened} onClose={closeAbout} size="lg" centered radius="md">
         <Modal.Overlay backgroundOpacity={0.6} blur={4} />
         <Modal.Content>
           <Modal.Header style={{ borderBottom: '1px solid var(--border-color)' }}>
@@ -439,6 +440,29 @@ export default function App() {
               >
                 {t('about.starButton')}
               </Button>
+
+              <Text size="md" mt="xs">
+                {t('about.supportPrompt')}
+              </Text>
+              <Group gap="xs">
+                <Text size="sm">{t('about.supportSuggested')}</Text>
+                {SUPPORT_LINKS.map(({ amount, url }) => (
+                  <Button
+                    key={amount}
+                    component="a"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outline"
+                    size="xs"
+                  >
+                    ₹{amount}
+                  </Button>
+                ))}
+              </Group>
+              <Text size="xs" c="dimmed">
+                {t('about.supportTerms')}
+              </Text>
 
               {lifetimeTrashed.count > 0 && (
                 <Group gap="xs" mt="xs">

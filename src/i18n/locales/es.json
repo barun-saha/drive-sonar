@@ -72,7 +72,7 @@
   },
   "about": {
     "title": "Acerca de Drive Sonar",
-    "description": "Un explorador de espacio en disco rápido y ligero, creado con Rust y Tauri. Licencia Apache-2.0.",
+    "description": "Un explorador de espacio en disco rápido y ligero, creado con Rust y Tauri.",
     "license": "Con licencia Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Sitio web:",
@@ -83,7 +83,10 @@
     "fonts": "Fuentes incluidas: Inter, JetBrains Mono y Noto Sans (bengalí, devanagari, canarés, tamil), con licencia SIL Open Font License 1.1.",
     "notices": "Avisos de terceros",
     "showLicense": "Mostrar texto de la licencia",
-    "hideLicense": "Ocultar texto de la licencia"
+    "hideLicense": "Ocultar texto de la licencia",
+    "supportPrompt": "¿Vives en la India? Si Drive Sonar te ha ayudado, puedes apoyarlo con una propina (solo pagos desde la India).",
+    "supportSuggested": "Importes sugeridos:",
+    "supportTerms": "El apoyo es voluntario, no compra ningún producto ni servicio y no es reembolsable."
   },
   "update": {
     "indicator": "Actualización disponible: v{{version}}",

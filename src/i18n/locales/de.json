@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Über Drive Sonar",
-    "description": "Ein schneller, schlanker Speicherplatz-Explorer auf Basis von Rust und Tauri. Lizenziert unter Apache-2.0.",
+    "description": "Ein schneller, schlanker Speicherplatz-Explorer auf Basis von Rust und Tauri.",
     "license": "Lizenziert unter Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Website:",
@@ -74,7 +74,10 @@
     "fonts": "Enthaltene Schriften: Inter, JetBrains Mono und Noto Sans (Bengalisch, Devanagari, Kannada, Tamil), lizenziert unter der SIL Open Font License 1.1.",
     "notices": "Hinweise zu Drittanbieter-Software",
     "showLicense": "Lizenztext anzeigen",
-    "hideLicense": "Lizenztext ausblenden"
+    "hideLicense": "Lizenztext ausblenden",
+    "supportPrompt": "Du wohnst in Indien? Wenn dir Drive Sonar geholfen hat, kannst du das Projekt mit einem Trinkgeld unterstützen (Zahlungen nur aus Indien).",
+    "supportSuggested": "Vorgeschlagene Beträge:",
+    "supportTerms": "Die Unterstützung ist freiwillig, kein Kauf eines Produkts oder einer Dienstleistung und nicht erstattungsfähig."
   },
   "update": {
     "indicator": "Update verfügbar: v{{version}}",

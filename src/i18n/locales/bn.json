@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Drive Sonar সম্পর্কে",
-    "description": "Rust ও Tauri দ্বারা চালিত একটি দ্রুত, হালকা ডিস্ক স্পেস এক্সপ্লোরার। Apache-2.0 লাইসেন্সপ্রাপ্ত।",
+    "description": "Rust ও Tauri দ্বারা চালিত একটি দ্রুত, হালকা ডিস্ক স্পেস এক্সপ্লোরার।",
     "license": "Apache-2.0 লাইসেন্সের অধীনে প্রকাশিত",
     "copyright": "© 2026 Barun Saha.",
     "website": "ওয়েবসাইট:",
@@ -74,7 +74,10 @@
     "fonts": "অন্তর্ভুক্ত ফন্ট: Inter, JetBrains Mono এবং Noto Sans (বাংলা, দেবনাগরী, কন্নড়, তামিল), SIL Open Font License 1.1 লাইসেন্সের অধীনে।",
     "notices": "তৃতীয় পক্ষের বিজ্ঞপ্তি",
     "showLicense": "লাইসেন্স দেখান",
-    "hideLicense": "লাইসেন্স লুকান"
+    "hideLicense": "লাইসেন্স লুকান",
+    "supportPrompt": "ভারতে থাকেন? Drive Sonar আপনার উপকারে এলে, চাইলে একটি টিপ দিয়ে পাশে থাকতে পারেন (পেমেন্ট শুধু ভারত থেকে)।",
+    "supportSuggested": "প্রস্তাবিত পরিমাণ:",
+    "supportTerms": "এই সহায়তা ঐচ্ছিক, এর বিনিময়ে কোনো পণ্য বা পরিষেবা কেনা হয় না এবং টাকা ফেরতযোগ্য নয়।"
   },
   "update": {
     "indicator": "আপডেট উপলব্ধ: v{{version}}",
