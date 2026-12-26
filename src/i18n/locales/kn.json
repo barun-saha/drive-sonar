@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Drive Sonar ಕುರಿತು",
-    "description": "Rust ಮತ್ತು Tauri ಆಧಾರಿತ ವೇಗದ, ಹಗುರವಾದ ಡಿಸ್ಕ್ ಸ್ಪೇಸ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್. Apache-2.0 ಪರವಾನಗಿ ಹೊಂದಿದೆ.",
+    "description": "Rust ಮತ್ತು Tauri ಆಧಾರಿತ ವೇಗದ, ಹಗುರವಾದ ಡಿಸ್ಕ್ ಸ್ಪೇಸ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್.",
     "license": "Apache-2.0 ಅಡಿಯಲ್ಲಿ ಪರವಾನಗಿ ನೀಡಲಾಗಿದೆ",
     "copyright": "© 2026 Barun Saha.",
     "website": "ವೆಬ್‌ಸೈಟ್:",

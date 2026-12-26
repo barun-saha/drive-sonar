@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "About Drive Sonar",
-    "description": "A fast, lightweight disk space explorer powered by Rust and Tauri. Apache-2.0 licensed.",
+    "description": "A fast, lightweight disk space explorer powered by Rust and Tauri.",
     "license": "Licensed under Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Website:",

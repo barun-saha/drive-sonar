@@ -72,7 +72,7 @@
   },
   "about": {
     "title": "Acerca de Drive Sonar",
-    "description": "Un explorador de espacio en disco rápido y ligero, creado con Rust y Tauri. Licencia Apache-2.0.",
+    "description": "Un explorador de espacio en disco rápido y ligero, creado con Rust y Tauri.",
     "license": "Con licencia Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Sitio web:",

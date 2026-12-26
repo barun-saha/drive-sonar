@@ -396,7 +396,7 @@ export default function App() {
         </Modal.Content>
       </Modal.Root>
 
-      <Modal.Root opened={aboutOpened} onClose={closeAbout} centered radius="md">
+      <Modal.Root opened={aboutOpened} onClose={closeAbout} size="lg" centered radius="md">
         <Modal.Overlay backgroundOpacity={0.6} blur={4} />
         <Modal.Content>
           <Modal.Header style={{ borderBottom: '1px solid var(--border-color)' }}>

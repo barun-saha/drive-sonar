@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Drive Sonar பற்றி",
-    "description": "Rust மற்றும் Tauri மூலம் இயங்கும் வேகமான, இலகுவான வட்டு இட ஆய்வுக் கருவி. Apache-2.0 உரிமம் பெற்றது.",
+    "description": "Rust மற்றும் Tauri மூலம் இயங்கும் வேகமான, இலகுவான வட்டு இட ஆய்வுக் கருவி.",
     "license": "Apache-2.0 உரிமத்தின் கீழ் வழங்கப்படுகிறது",
     "copyright": "© 2026 Barun Saha.",
     "website": "இணையதளம்:",

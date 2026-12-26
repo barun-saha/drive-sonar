@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Drive Sonar সম্পর্কে",
-    "description": "Rust ও Tauri দ্বারা চালিত একটি দ্রুত, হালকা ডিস্ক স্পেস এক্সপ্লোরার। Apache-2.0 লাইসেন্সপ্রাপ্ত।",
+    "description": "Rust ও Tauri দ্বারা চালিত একটি দ্রুত, হালকা ডিস্ক স্পেস এক্সপ্লোরার।",
     "license": "Apache-2.0 লাইসেন্সের অধীনে প্রকাশিত",
     "copyright": "© 2026 Barun Saha.",
     "website": "ওয়েবসাইট:",

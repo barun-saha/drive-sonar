@@ -63,7 +63,7 @@
   },
   "about": {
     "title": "Über Drive Sonar",
-    "description": "Ein schneller, schlanker Speicherplatz-Explorer auf Basis von Rust und Tauri. Lizenziert unter Apache-2.0.",
+    "description": "Ein schneller, schlanker Speicherplatz-Explorer auf Basis von Rust und Tauri.",
     "license": "Lizenziert unter Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Website:",

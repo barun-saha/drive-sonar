@@ -81,7 +81,7 @@
   },
   "about": {
     "title": "Про Drive Sonar",
-    "description": "Швидкий і легкий аналізатор дискового простору на основі Rust і Tauri. Поширюється за ліцензією Apache-2.0.",
+    "description": "Швидкий і легкий аналізатор дискового простору на основі Rust і Tauri.",
     "license": "Ліцензія Apache-2.0",
     "copyright": "© 2026 Barun Saha.",
     "website": "Вебсайт:",
