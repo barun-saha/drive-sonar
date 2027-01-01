@@ -65,7 +65,7 @@
     "title": "Drive Sonar பற்றி",
     "description": "Rust மற்றும் Tauri மூலம் இயங்கும் வேகமான, இலகுவான வட்டு இட ஆய்வுக் கருவி.",
     "license": "Apache-2.0 உரிமத்தின் கீழ் வழங்கப்படுகிறது",
-    "copyright": "© 2026 Barun Saha.",
+    "copyright": "© 2026-2027 Barun Saha.",
     "website": "இணையதளம்:",
     "starPrompt": "Drive Sonar பிடித்திருந்தால், GitHub-இல் இந்தத் திட்டத்திற்கு ஸ்டார் அளியுங்கள்!",
     "starButton": "GitHub-இல் ஸ்டார் அளிக்கவும்",

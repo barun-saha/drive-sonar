@@ -6,7 +6,7 @@
     <title>Drive Sonar</title>
     <authors>Barun Saha</authors>
     <owners>Barun Saha</owners>
-    <copyright>Copyright (c) 2026 Barun Saha</copyright>
+    <copyright>Copyright (c) 2026-2027 Barun Saha</copyright>
     <projectUrl>https://drivesonar.download</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/barun-saha/drive-sonar@v0.9.0/src-tauri/icons/Square310x310Logo.png</iconUrl>
     <licenseUrl>https://github.com/barun-saha/drive-sonar/blob/main/LICENSE</licenseUrl>
