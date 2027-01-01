@@ -65,7 +65,7 @@
     "title": "Über Drive Sonar",
     "description": "Ein schneller, schlanker Speicherplatz-Explorer auf Basis von Rust und Tauri.",
     "license": "Lizenziert unter Apache-2.0",
-    "copyright": "© 2026 Barun Saha.",
+    "copyright": "© 2026-2027 Barun Saha.",
     "website": "Website:",
     "starPrompt": "Wenn dir Drive Sonar gefällt, gib dem Projekt gern einen Stern auf GitHub!",
     "starButton": "Auf GitHub mit Stern markieren",

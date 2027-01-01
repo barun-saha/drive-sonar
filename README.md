@@ -33,9 +33,9 @@ Drive Sonar is inspired by the simplicity of `ncdu`. Drive Sonar offers differen
   - **Extension Breakdown:** Top file extensions by storage utilization
   - **File Age Analysis:** Scatter plot visualizing file size vs. age
 - **In-App File Management:** Open files or folders directly in native OS file managers or safely move items to system trash (requires confirmation + additional background safety checks)
-- **Multi-language UI:** English, Bengali (বাংলা), Hindi (हिन्दी), Kannada (ಕನ್ನಡ), Tamil (தமிழ்), Spanish (Español), German (Deutsch) and Ukrainian (Українська); choose a language in the menu or follow the system. File names are never translated
-- **Local-Only Stats:** A lifetime total of what you moved to the Trash is kept in the app's local storage on your device, with no network use and no telemetry; reset it anytime from the About dialog
-- **Print Scan Report:** Not just identify what's causing high disk usage, but also export a report for the future reference
+- **Multi-language UI:** English, Bengali (বাংলা), Hindi (हिन्दी), Kannada (ಕನ್ನಡ), Tamil (தமிழ்), Spanish (Español), German (Deutsch), and Ukrainian (Українська); file names are never translated
+- **Local-Only Stats:** A lifetime total of what you moved to the Trash is kept in the app's local storage on your device; no telemetry; reset it anytime from the About dialog
+- **Print Scan Report:** Not just identify what's causing high disk usage, but also export a report for future reference
 - **Security Hardened:** Path canonicalization guards against relative traversal, strict Content Security Policy (CSP), and system root deletion protection
 - **No Admin Required:** Runs entirely in user mode, unlike many disk analyzers that need elevated privileges to scan protected directories
 - **Open Source:** Apache 2.0 licensed—inspect the code, fork it, or build it yourself
@@ -63,12 +63,12 @@ Drive Sonar is inspired by the simplicity of `ncdu`. Drive Sonar offers differen
 
 [^3]: **Warm scan:** Median of independent runs of the same folder, each app already opened once beforehand (warm file-system cache) — the scenario most users encounter when re-scanning (e.g., after deleting files). Because all three tools benefit equally from the OS file-system cache under this condition, disk I/O latency is minimized for each of them alike — this measurement isolates each application's own processing efficiency (directory traversal, tree construction, size aggregation) rather than raw disk speed.
 
-[^4]: **Cold scan:** Median of 5 independent runs per app, each following a full system shutdown and reboot. Checked CPU and disk activitiy to reduce background OS contention. However, antivirus, One Drive, and other services ran in the background.
+[^4]: **Cold scan:** Median of 5 independent runs per app, each following a full system shutdown and reboot. Checked CPU and disk activity to reduce background OS contention. However, antivirus, OneDrive, and other services ran in the background.
 
 
 ## 🤔 Why Drive Sonar?
 
-Primarily, this started as a hands-on project to learn Rust and Tauri. But it's also grown into something I actually reach for: Windows' native storage view is fairly high-level, and I wanted something like `ncdu`, but with a GUI—fast and minimal, insightful without visual clutter, and one that doesn't demand admin rights just to tell me where my disk space went.
+Primarily, this started as a hands-on project to learn Rust and Tauri. But it's also grown into something I actually reach for: Windows's native storage view is fairly high-level, and I wanted something like `ncdu`, but with a GUI—fast and minimal, insightful without visual clutter, and one that doesn't demand admin rights just to tell me where my disk space went.
 
 ## 📥 Download
 
@@ -83,13 +83,25 @@ scoop bucket add drive-sonar https://github.com/barun-saha/drive-sonar
 scoop install drive-sonar/drive-sonar
 ```
 
+or with [Chocolatey](https://push.chocolatey.org/packages/drivesonar):
+
+```powershell
+choco install drivesonar
+```
+
+or with Winget:
+
+```powershell
+winget install BarunSaha.DriveSonar
+```
+
 Scoop unpacks the installer instead of running it, so it does not install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 and most up-to-date Windows 10 systems already have it.
 
 ### Update notifications
 
-Drive Sonar can tell you when a newer release is available. About once a week, a few seconds after launch (never while a scan is running), it asks GitHub's public releases API (`api.github.com`) for the latest release and compares its version with yours. If a newer one exists, a small `vX.Y.Z` marker appears at the right end of the status bar, with a link to the release page. Nothing is downloaded or installed automatically, so update the way you installed it (installer, winget, Chocolatey, Scoop or Snap).
+Drive Sonar can tell you when a newer release is available. About once a week, a few seconds after launch (never while a scan is running), it asks GitHub's public releases API (`api.github.com`) for the latest release and compares its version with yours. If a newer one exists, a small `vX.Y.Z` marker appears at the right end of the status bar, with a link to the release page. Nothing is downloaded or installed automatically, so update the way you installed it (installer, winget, Chocolatey, Scoop, or Snap).
 
-This is the only network request Drive Sonar makes. GitHub sees your IP address, as with any web request; nothing else is sent. You can turn it off in **Menu → About** by clearing **Check for updates automatically**.
+This is the **only** network request Drive Sonar makes. GitHub sees your IP address, as with any web request; nothing else is sent. You can turn it off in **Menu → About** by clearing **Check for updates automatically**.
 
 ## 🚀 Getting Started
 
@@ -164,11 +176,12 @@ To create a new release:
 
 1. **Bump Version:** Set the same version number (e.g., `0.4.0` -> `0.5.0`) in:
    - [`package.json`](package.json) (`"version"`)
+   - [`package-lock.json`](package-lock.json) (`"version"` in lines 3 and 9)
    - [`src-tauri/tauri.conf.json`](src-tauri/tauri.conf.json) (`"version"`)
    - [`src-tauri/Cargo.toml`](src-tauri/Cargo.toml) (`version` under `[package]`)
    Update `package-lock.json` with `npm install --package-lock-only` after changing `package.json`.
 2. **Merge to `main`:** Commit changes, raise a PR, and merge into `main`. Release Drafter uses the version in `src-tauri/tauri.conf.json` for the draft's name, tag, and changelog link.
-3. **Tag & Push:** Checkout the latest `main`, confirm the version files and draft agree, and push `v<version>` matching `src-tauri/tauri.conf.json`:
+3. **Tag & Push:** Check out the latest `main`, confirm the version files and draft agree, and push `v<version>` matching `src-tauri/tauri.conf.json`:
    ```bash
    git checkout main
    git pull origin main
@@ -194,7 +207,7 @@ Drive Sonar is open-source software, released under the Apache 2.0 license.
 
 ## Support
 
-If Drive Sonar helped you and you are from India (:india:), you can support its development.
+If Drive Sonar helped you and you are from India, you can support its development.
 Your voluntary contribution helps cover hosting, testing, and AI costs.
 
 **Note:** Payments work only from India; international payments are not accepted.

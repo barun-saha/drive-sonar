@@ -65,7 +65,7 @@
     "title": "Drive Sonar के बारे में",
     "description": "Rust और Tauri पर आधारित एक तेज़, हल्का डिस्क स्पेस एक्सप्लोरर।",
     "license": "Apache-2.0 लाइसेंस के अंतर्गत",
-    "copyright": "© 2026 Barun Saha.",
+    "copyright": "© 2026-2027 Barun Saha.",
     "website": "वेबसाइट:",
     "starPrompt": "यदि आपको Drive Sonar पसंद आया, तो कृपया GitHub पर प्रोजेक्ट को स्टार करें!",
     "starButton": "GitHub पर स्टार करें",
