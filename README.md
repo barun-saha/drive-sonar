@@ -176,6 +176,7 @@ To create a new release:
 
 1. **Bump Version:** Set the same version number (e.g., `0.4.0` -> `0.5.0`) in:
    - [`package.json`](package.json) (`"version"`)
+   - [`package-lock.json`](package-lock.json) (`"version"` in lines 3 and 9)
    - [`src-tauri/tauri.conf.json`](src-tauri/tauri.conf.json) (`"version"`)
    - [`src-tauri/Cargo.toml`](src-tauri/Cargo.toml) (`version` under `[package]`)
    Update `package-lock.json` with `npm install --package-lock-only` after changing `package.json`.
